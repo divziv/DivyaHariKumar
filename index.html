@@ -1,1318 +1,1153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script type="importmap">
-        {
-          "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-          }
-        }
-        </script>
-        <!--https://www.blendkit.com/asset-gallery-detail/3eef9e11-ca42-46bf-8c99-b6e2dbd6ff04/-->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DHK</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-:root {
-  --space: #050816;
-  --blue: #71c9ff;
-  --purple: #a58aff;
-  --white: #f4f5ff;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--space);
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-.space-section {
-  height: 125vh;
-  position: relative;
-  background:
-    radial-gradient(ellipse at 50% 75%, #182957 0%, transparent 55%),
-    radial-gradient(ellipse at 15% 20%, #21153e 0%, transparent 45%),
-    #050816;
-}
-
-.scene {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: hidden;
-}
-
-/* Navigation */
-
-nav {
-  position: absolute;
-  z-index: 20;
-  top: 30px;
-  left: 6%;
-  right: 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font: 700 25px 'Space Grotesk';
-  letter-spacing: -2px;
-}
-
-.logo span {
-  color: var(--blue);
-}
-
-nav a {
-  color: #dce5ff;
-  text-decoration: none;
-  margin-left: 25px;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-/* Stars */
-
-
-/* Twinkling starfield */
-
-.stars {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.star {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: #ffffff;
-
-  box-shadow:
-    0 0 4px rgba(255,255,255,.9),
-    0 0 10px rgba(113,201,255,.7);
-
-  opacity: .5;
-
-  animation: twinkle 2.5s ease-in-out infinite alternate;
-  will-change: opacity, transform;
-}
-
-/* Different star sizes */
-
-.star.small {
-  width: 1px;
-  height: 1px;
-}
-
-.star.medium {
-  width: 2px;
-  height: 2px;
-}
-
-.star.large {
-  width: 3px;
-  height: 3px;
-  box-shadow:
-    0 0 6px white,
-    0 0 15px #71c9ff,
-    0 0 25px #71c9ff;
-}
-
-/* Twinkling animation */
-
-@keyframes twinkle {
-  0% {
-    opacity: .2;
-    transform: scale(.7);
-  }
-
-  50% {
-    opacity: .65;
-    transform: scale(1.2);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1.5);
-  }
-}
-
-/* Occasional bright sparkling stars */
-
-.star.sparkle {
-  animation: sparkle 3s ease-in-out infinite;
-}
-
-@keyframes sparkle {
-  0%, 100% {
-    opacity: .2;
-    transform: scale(.7);
-    filter: brightness(1);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(2);
-    filter: brightness(2);
-  }
-}
-
-/* Intro */
-
-.intro {
-  position: absolute;
-  top: 21%;
-  left: 10%;
-  z-index: 5;
-  max-width: 600px;
-}
-
-.eyebrow {
-  color: var(--blue);
-  letter-spacing: 4px;
-  font-size: 11px;
-  margin-bottom: 20px;
-}
-
-h1 {
-  font: 600 clamp(45px, 7vw, 90px) 'Space Grotesk';
-  line-height: 1.02;
-  letter-spacing: -5px;
-}
-
-h1 span {
-  color: var(--blue);
-}
-
-.description {
-  color: #aebbd9;
-  font-size: 15px;
-  line-height: 1.8;
-  max-width: 410px;
-  margin-top: 25px;
-}
-
-.roles {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 25px;
-}
-
-.roles span {
-  padding: 9px 14px;
-  border: 1px solid #455478;
-  border-radius: 30px;
-  font-size: 11px;
-  color: #d7e5ff;
-  background: #101b3544;
-}
-
-.scroll-hint {
-  margin-top: 40px;
-  font-size: 20px;
-  letter-spacing: 3px;
-  color: #93b9e8;
-}
-
-
-/* Soft 3D illustrated Earth */
-.earth-container {
-  -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
-  position: absolute;
-  width: 900px;
-  height: 900px;
-
-  left: 50%;
-  top: 65%;
-
-  transform: translate(-50%, -50%);
-
-  z-index: 2;
-  pointer-events: none;
-}
-
-#earthCanvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-@media(max-width: 700px) {
-  .earth-container {
-    width: 650px;
-    height: 650px;
-    top: 78%;
-  }
-}
-
-.earth {
-  position: absolute;
-  width: 115vw;
-  height: 100vw;
-  min-height: 500px;
-  left: 50%;
-  top: 62%;
-  transform: translateX(-50%);
-  
-  border-radius: 50% 50% 0 0;
-  isolation: isolate;
-  overflow: hidden;
-  z-index: 2;
-
-
-  /* Deep ocean with soft 3D lighting */
-  background:
-    radial-gradient(
-      ellipse at 48% 12%,
-      rgba(130, 220, 255, .85) 0%,
-      rgba(48, 140, 220, .45) 18%,
-      transparent 48%
-    ),
-    radial-gradient(
-      ellipse at 25% 35%,
-      #287bb8 0%,
-      #14518b 45%,
-      #092747 100%
-    );
-
-  box-shadow:
-    0 -5px 20px rgba(130, 220, 255, .8),
-    0 -15px 65px rgba(60, 160, 255, .55),
-    inset 0 18px 35px rgba(255,255,255,.18),
-    inset 0 -70px 100px rgba(0,5,25,.65);
-}
-
-/* Earth surface and details */
-.earth-visual {
-  position: absolute;
-  inset: 0;
-  border-radius: 50% 50% 0 0;
-
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 90%,
-    rgba(0,0,0,.7) 95%,
-    transparent 100%
-  );
-
-  mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 90%,
-    rgba(0,0,0,.7) 95%,
-    transparent 100%
-  );
-}
-
-.earth-section {
-  position: relative;
-}
-
-.earth-section::after {
-    content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 36vh; /* Tall enough to cover the lower Earth rim */
-  background: linear-gradient(
-    to bottom,
-    rgba(5, 8, 22, 0) 0%,
-    rgba(5, 8, 22, 0.55) 45%,
-    rgba(5, 8, 22, 0.92) 78%,
-    #050816 100%
-  );
-  pointer-events: none;
-  z-index: 15; /* Above .earth and .earth::before */
-}
-
-/* Fade only the bottom surface */
-.earth .earth-bottom-fade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 15%;
-
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(5, 8, 22, 0.35) 35%,
-    rgba(5, 8, 22, 0.75) 70%,
-    #050816 100%
-  );
-
-  pointer-events: none;
-  z-index: 6;
-}
-
-/* Earth fade effect */
-.earth-container.fade-out {
-  opacity: 0;
-  transform: scale(0.8);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-/* Soft atmospheric rim */
-/* Bottom atmospheric halo */
-.earth::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 180px;
-
-  border-bottom: 4px solid rgba(170, 230, 255, .9);
-  border-radius: 50%;
-  filter: blur(5px);
-
-  box-shadow: 0 5px 25px #71c9ff;
-
-  z-index: 5;
-}
-
-/* Rounded highlights and soft shadow */
-.earth::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50% 50% 0 0;
-
-  background:
-  radial-gradient(
-      ellipse at 35% 12%,
-      rgba(255, 255, 255, 0.22),
-      transparent 35%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 55%,
-      rgba(5, 8, 22, 0.25) 78%,
-      rgba(5, 8, 22, 0.7) 95%
-    );
-  pointer-events: none;
-  z-index: 4;
-}
-
-
-/* Illustrated Earth details */
-
-.earth-land {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  opacity: .95;
-  pointer-events: none;
-}
-
-/* India label */
-
-.india-label {
-  position: absolute;
-  z-index: 6;
-  top: 37%;
-  left: 62%;
-  color: #ffffff;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-shadow:
-    0 0 8px #ff9933,
-    0 0 18px #ffffff,
-    0 0 25px #138808;
-}
-
-.india-label span {
-  color: #ff9933;
-  animation: indiaPulse 2s infinite alternate;
-}
-
-@keyframes indiaPulse {
-  from {
-    opacity: .5;
-    text-shadow: 0 0 5px #ff9933;
-  }
-  to {
-    opacity: 1;
-    text-shadow: 0 0 18px #ff9933;
-  }
-}
-
-/* Earth content */
-
-.earth-content {
-  position: absolute;
-  z-index: 3;
-  top: 35%;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  width: 100%;
-}
-
-.earth-content h2 {
-  font: 500 clamp(25px, 4vw, 48px) 'Space Grotesk';
-  letter-spacing: -2px;
-}
-
-.earth-content p {
-  color: #b4d5f8;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-/* Slow-moving atmospheric cloud layer */
-
-.earth {
-  isolation: isolate;
-}
-
-.earth-clouds {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-
-  background:
-    radial-gradient(
-      ellipse at 20% 25%,
-      rgba(255,255,255,.22),
-      transparent 12%
-    ),
-    radial-gradient(
-      ellipse at 65% 35%,
-      rgba(255,255,255,.18),
-      transparent 15%
-    ),
-    radial-gradient(
-      ellipse at 85% 55%,
-      rgba(255,255,255,.16),
-      transparent 12%
-    );
-
-  filter: blur(13px);
-  animation: cloudDrift 18s ease-in-out infinite alternate;
-}
-
-@keyframes cloudDrift {
-  from {
-    transform: translateX(-12px);
-  }
-
-  to {
-    transform: translateX(15px);
-  }
-}
-
-#about {
-    margin-top: -100px;
-    min-height: 260vh;
-  background: linear-gradient(
-    to bottom,
-    rgba(5, 8, 22, 0) 0%,
-    rgba(5, 8, 22, 0.85) 140px,
-    #050816 260px
-  ) !important;
-}
-
-#about::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 180px;
-
-  background: linear-gradient(
-    to bottom,
-    ellipse at 50% 0%,
-    rgba(24, 41, 87, .35),
-    transparent 70%
-  );
-
-  pointer-events: none;
-}
-
-/* Astronaut */
-
-.astronaut {
-
-  image-rendering: pixelated;
-  
-  position: absolute;
-  z-index: 10;
-  width: 38px;
-  height: 48px;
-
-  left: 50%;
-  top: 34%;
-
-  transform: translate(-50%, -100%);
-  transform-origin: 50% 100%;
-
-  filter:
-    drop-shadow(0 0 8px #9edbff)
-    drop-shadow(0 0 15px #71c9ff66);
-
-  pointer-events: none;
-  will-change: left, top, transform, opacity, filter;
-}
-
-.astronaut.dissolving {
-  animation: pixelFallFade 0.95s steps(10, end) forwards;
-  filter:
-    drop-shadow(0 0 10px #71c9ff)
-    brightness(1.8);
-}
-
-@keyframes pixelFallFade {
-  0% {
-    opacity: 1;
-    filter: brightness(1.3);
-    clip-path: inset(0 0 0 0);
-  }
-
-  35% {
-    opacity: 0.9;
-    filter: brightness(1.8);
-    clip-path: inset(6% 8% 12% 4%);
-  }
-
-  70% {
-    opacity: 0.45;
-    filter: brightness(2.2);
-    clip-path: inset(22% 18% 28% 16%);
-  }
-
-  100% {
-    opacity: 0;
-    filter: brightness(2.6);
-    clip-path: inset(55% 45% 50% 45%);
-  }
-}
-
-@media(max-width:700px) {
-  .astronaut {
-    width: 40px;
-    height: 48px;
-  }
-}
-
-/* Shooting star */
-
-.shooting-star {
-  position: absolute;
-  z-index: 8;
-  width: 170px;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #fff, #82d5ff);
-  box-shadow: 0 0 15px #80cfff;
-  border-radius: 50%;
-  opacity: 0;
-  top: 20%;
-  left: 80%;
-  transform: rotate(-35deg);
-  pointer-events: none;
-}
-
-/* Floating microphone */
-/*
-.mic {
-  position: absolute;
-  z-index: 7;
-  right: 13%;
-  top: 29%;
-  font-size: 65px;
-  filter: drop-shadow(0 0 20px #a58aff);
-  animation: float 4s ease-in-out infinite;
-}
-*/
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-20px) rotate(8deg); }
-}
-
-@media(max-width: 700px) {
-  nav a { margin-left: 9px; font-size: 9px; }
-  .intro { left: 7%; top: 23%; right: 7%; }
-  h1 { letter-spacing: -2px; }
-  .description { font-size: 13px; }
-  /*.mic { top: 54%; right: 8%; font-size: 42px; }*/
-  .earth { width: 180vw; height: 140vw; top: 77%; }
-  .earth-content { top: 30%; }
-  .astronaut { width: 55px; }
-}
-
-/* Astronaut walking animation */
-
-#leftLeg {
-  transform-box: view-box;
-  transform-origin: 45px 84px;
-}
-
-#rightLeg {
-  transform-box: view-box;
-  transform-origin: 60px 84px;
-}
-
-#arms {
-  transform-box: view-box;
-  transform-origin: 50px 50px;
-}
-
-.astronaut.walking #leftLeg {
-  animation: leftWalk .45s ease-in-out infinite alternate;
-}
-
-.astronaut.walking #rightLeg {
-  animation: rightWalk .45s ease-in-out infinite alternate;
-}
-
-.astronaut.walking #arms {
-  animation: armSwing .45s ease-in-out infinite alternate;
-}
-
-@keyframes leftWalk {
-  from { transform: rotate(16deg); }
-  to { transform: rotate(-16deg); }
-}
-
-@keyframes rightWalk {
-  from { transform: rotate(-16deg); }
-  to { transform: rotate(16deg); }
-}
-
-@keyframes armSwing {
-  from { transform: rotate(-8deg); }
-  to { transform: rotate(8deg); }
-}
-
-/* Floating motion */
-
-.astronaut.flying {
-  animation: spaceFloat 1.5s ease-in-out infinite alternate;
-}
-
-@keyframes spaceFloat {
-  from { margin-top: -5px; }
-  to { margin-top: 7px; }
-}
-
-/* Seated pose */
-
-.astronaut.sitting #leftLeg {
-  transform: rotate(-65deg);
-}
-
-.astronaut.sitting #rightLeg {
-  transform: rotate(65deg);
-}
-
-.astronaut.sitting #arms {
-  transform: rotate(25deg);
-}
-/* Pixel dissolve effect */
-
-.astronaut {
-  image-rendering: pixelated;
-}
-
-.astronaut.dissolving {
-  animation: pixelDisappear 0.9s steps(8, end) forwards;
-  filter:
-    drop-shadow(0 0 10px #71c9ff)
-    brightness(1.8);
-}
-
-@keyframes pixelDisappear {
-  0% {
-    opacity: 1;
-    filter: brightness(1);
-    clip-path: inset(0 0 0 0);
-  }
-
-  35% {
-    opacity: 1;
-    filter: brightness(1.8);
-    clip-path: inset(5% 5% 10% 5%);
-  }
-
-  70% {
-    opacity: .5;
-    clip-path: inset(20% 15% 30% 20%);
-  }
-
-  100% {
-    opacity: 0;
-    clip-path: inset(50% 50% 50% 50%);
-  }
-}
-
-.marquee {
-  position: relative;
-  width: 100%;
-  height: auto;
-  min-height: 250px;
-  overflow: hidden;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: stretch;
-
-  gap: 18px;
-  padding: 25px 0;
-}
-
-.marquee .track {
-  position: relative;
-  display: flex;
-  align-items: center;
-
-  width: max-content;
-  height: 35px;
-  flex-shrink: 0;
-
-  gap: 45px;
-  white-space: nowrap;
-  will-change: transform;
-}
-
-.marquee .track span {
-  display: inline-block;
-  flex-shrink: 0;
-
-  color: #aebbd9;
-  font-size: clamp(17px, 2vw, 25px);
-  font-weight: 500;
-  letter-spacing: 0.5px;
-}
-
-.marquee .track span b {
-  color: #71c9ff;
-}
-
-</style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <!--https://www.blendkit.com/asset-gallery-detail/3eef9e11-ca42-46bf-8c99-b6e2dbd6ff04/-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DHK</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --space: #050816;
+      --blue: #71c9ff;
+      --purple: #a58aff;
+      --pink: #ff79d8;
+      --white: #f4f5ff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--space);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: clip;
+    }
+
+    .space-section {
+      height: 220vh;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 75%, #182957 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 20%, #21153e 0%, transparent 45%),
+        #050816;
+    }
+
+    .space-section::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 32vh;
+      background: linear-gradient(to bottom, rgba(5,8,22,0) 0%, rgba(5,8,22,0.55) 45%, rgba(5,8,22,0.92) 78%, #050816 100%);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .scene { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+
+    nav {
+      position: absolute; z-index: 20; top: 30px; left: 6%; right: 6%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font: 700 25px 'Space Grotesk'; letter-spacing: -2px; }
+    .logo span { color: var(--blue); }
+
+    .stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+    .star {
+      position: absolute; width: 2px; height: 2px; border-radius: 50%;
+      background: #fff; box-shadow: 0 0 4px rgba(255,255,255,.9), 0 0 10px rgba(113,201,255,.7);
+      opacity: .5; animation: twinkle 2.5s ease-in-out infinite alternate;
+    }
+    .star.small { width: 1px; height: 1px; }
+    .star.medium { width: 2px; height: 2px; }
+    .star.large { width: 3px; height: 3px; box-shadow: 0 0 6px #fff, 0 0 15px #71c9ff, 0 0 25px #71c9ff; }
+    @keyframes twinkle { 0% { opacity: .2; transform: scale(.7); } 50% { opacity: .65; transform: scale(1.2); } 100% { opacity: 1; transform: scale(1.5); } }
+    .star.sparkle { animation: sparkle 3s ease-in-out infinite; }
+    @keyframes sparkle { 0%,100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(2); filter: brightness(2); } }
+
+    .intro { position: absolute; top: 16%; left: 10%; z-index: 5; max-width: 600px; }
+    .eyebrow { color: var(--blue); letter-spacing: 4px; font-size: 11px; margin-bottom: 16px; }
+    h1 { font: 600 clamp(42px, 6.5vw, 84px) 'Space Grotesk'; line-height: 1.02; letter-spacing: -4px; }
+    h1 span { color: var(--blue); }
+    .scroll-hint { margin-top: 24px; font-size: clamp(14px, 2vw, 20px); letter-spacing: 2px; color: #93b9e8; }
+
+    .earth-container, .earth {
+      position: absolute;
+      width: min(84vw, 84vh); height: min(84vw, 84vh);
+      min-width: 320px; min-height: 320px;
+      left: 50%; top: 88%; transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .earth-container { z-index: 2; }
+    #earthCanvas { width: 100%; height: 100%; display: block; }
+
+    .earth { border-radius: 50%; isolation: isolate; overflow: visible; z-index: 4; }
+    .earth::before {
+      content: ""; position: absolute; inset: -14px; border-radius: 50%;
+      background: radial-gradient(circle at 50% 48%, transparent 34%, rgba(195,244,255,.92) 60%, rgba(113,201,255,.52) 34%, rgba(71,169,255,.14) 20%, transparent 14%);
+      filter: blur(20px); pointer-events: none; z-index: 1;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.3) 64%, transparent 78%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.3) 64%, transparent 78%);
+      filter: blur(20px);
+    }
+    .earth-clouds {
+      position: absolute; inset: 0; border-radius: 50%; overflow: hidden; z-index: 2; pointer-events: none;
+      background:
+        radial-gradient(circle at 35% 24%, rgba(165,234,255,.95) 0%, rgba(68,165,255,.62) 32%, #1860a6 60%, #0a2c54 86%, #050816 100%),
+        radial-gradient(ellipse at 20% 25%, rgba(255,255,255,.26), transparent 14%),
+        radial-gradient(ellipse at 65% 35%, rgba(255,255,255,.2), transparent 16%),
+        radial-gradient(ellipse at 85% 55%, rgba(255,255,255,.18), transparent 14%);
+      box-shadow: 0 0 18px rgba(175,236,255,.75), inset 0 14px 30px rgba(215,245,255,.32), inset -28px -28px 60px rgba(5,8,22,.88);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.35) 62%, transparent 76%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.35) 62%, transparent 76%);
+      filter: blur(20px);
+    }
+    .earth-content { position: absolute; z-index: 3; top: 34%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 85%; }
+    .earth-content h2 { font: 500 clamp(22px, 3.4vw, 44px) 'Space Grotesk'; letter-spacing: -1.5px; }
+    .earth-content p { color: #b4d5f8; font-size: 12px; margin-top: 10px; }
+
+    /* About & stacked education */
+    #about {
+      margin-top: -120px; min-height: 112vh; padding: 150px 10% 56px;
+      position: relative; z-index: 12;
+      background: linear-gradient(to bottom, rgba(5,8,22,0) 0%, rgba(5,8,22,0.85) 140px, #050816 260px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 140px);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 140px);
+    }
+    .about-landed { text-shadow: 0 0 24px rgba(113,201,255,0.75), 0 0 42px rgba(165,138,255,0.45); }
+
+    .education-stack { margin-top: 44px; max-width: 780px; display: flex; flex-direction: column; position: relative; z-index: 2; }
+    .edu-entry { position: relative; padding: 22px 0; border-bottom: 1px solid rgba(113,201,255,.16); cursor: default; transition: transform .25s ease; }
+    .edu-entry:last-child { border-bottom: none; }
+    .edu-entry:hover { transform: translateX(6px); }
+    .edu-year { font-size: 11px; letter-spacing: 2.5px; color: var(--blue); display: block; margin-bottom: 6px; }
+    .edu-entry h3 { font: 600 20px 'Space Grotesk'; color: var(--white); }
+    .edu-entry .degree { color: #aebbd9; font-size: 14px; line-height: 1.6; margin-top: 4px; }
+    .edu-details {
+      max-height: 0; opacity: 0; overflow: hidden;
+      transition: max-height .4s ease, opacity .35s ease, margin-top .35s ease;
+      font-size: 13.5px; line-height: 1.65; color: #d6e7ff;
+    }
+    .edu-entry:hover .edu-details { max-height: 220px; opacity: 1; margin-top: 12px; }
+    .edu-details strong { color: var(--blue); font-weight: 600; }
+
+    /* Rocket ladder */
+    .rocket-ladder {
+      position: fixed; width: 44px; height: 0; z-index: 25; pointer-events: none; opacity: 0;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(to bottom, transparent 0 18px, rgba(113,201,255,.92) 18px 22px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+    }
+    .rocket-ladder::before, .rocket-ladder::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 999px;
+      background: linear-gradient(180deg, #eef7ff, #71c9ff, #a58aff);
+    }
+    .rocket-ladder::before { left: 4px; }
+    .rocket-ladder::after { right: 4px; }
+
+    /* Astronaut & Rocket */
+    .astronaut {
+      image-rendering: pixelated; position: absolute; z-index: 20; width: 40px; height: 48px;
+      left: 50%; top: 34%; transform: translate(-50%, -100%); transform-origin: 50% 100%;
+      filter: drop-shadow(0 0 8px #9edbff) drop-shadow(0 0 15px #71c9ff66); pointer-events: none;
+    }
+    .astronaut.dissolving {
+      animation: pixieGranulate 0.75s steps(9, end) forwards;
+      filter: drop-shadow(0 0 8px #b8e8ff) drop-shadow(0 0 18px #71c9ff) brightness(2.1) contrast(1.4);
+    }
+    @keyframes pixieGranulate {
+      0% { opacity: 1; clip-path: inset(0 0 0 0); }
+      30% { opacity: 0.85; clip-path: inset(8% 12% 18% 6%); }
+      65% { opacity: 0.45; clip-path: inset(26% 24% 34% 20%); }
+      100% { opacity: 0; clip-path: inset(55% 48% 52% 45%); }
+    }
+    .pixie-grain {
+      position: absolute; width: 3px; height: 3px; border-radius: 1px; background: #fff;
+      box-shadow: 0 0 6px #9edbff, 0 0 12px #d9b8ff; pointer-events: none; z-index: 24;
+      animation: pixieDrift var(--dur, 0.85s) steps(8, end) forwards;
+    }
+    @keyframes pixieDrift {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx, 24px), var(--dy, 95px)) scale(0.15); }
+    }
+
+    #relayRocket {
+      position: fixed; width: 34px; height: 52px; left: 0; top: 0; z-index: 26; pointer-events: none;
+      opacity: 0; transform-origin: 50% 50%;
+      filter: drop-shadow(0 0 10px #71c9ff) drop-shadow(0 0 22px #a58aff);
+      transition: opacity 0.25s ease;
+    }
+    #rocketFlame { transform-origin: 40px 82px; animation: flameFlicker 0.14s ease-in-out infinite alternate; }
+    @keyframes flameFlicker { from { transform: scaleY(0.86); opacity: 0.78; } to { transform: scaleY(1.18); opacity: 1; } }
+
+    .fuel-dust {
+      position: fixed; border-radius: 2px; pointer-events: none; z-index: 25;
+      background: #d8f3ff; box-shadow: 0 0 8px #71c9ff, 0 0 14px #c7a6ff;
+      animation: fuelStream 0.65s ease-out forwards;
+    }
+    @keyframes fuelStream {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--tx, -18px), var(--ty, 28px)) scale(0.2); }
+    }
+
+    .shooting-star {
+      position: absolute; z-index: 8; width: 170px; height: 3px;
+      background: linear-gradient(90deg, transparent, #fff, #82d5ff);
+      box-shadow: 0 0 15px #80cfff; border-radius: 50%; opacity: 0;
+      top: 20%; left: 80%; transform: rotate(-35deg); pointer-events: none;
+    }
+
+    #leftLeg { transform-box: view-box; transform-origin: 45px 84px; }
+    #rightLeg { transform-box: view-box; transform-origin: 60px 84px; }
+    #arms { transform-box: view-box; transform-origin: 50px 50px; }
+    .astronaut.walking #leftLeg { animation: leftWalk .45s ease-in-out infinite alternate; }
+    .astronaut.walking #rightLeg { animation: rightWalk .45s ease-in-out infinite alternate; }
+    .astronaut.walking #arms { animation: armSwing .45s ease-in-out infinite alternate; }
+    @keyframes leftWalk { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+    @keyframes rightWalk { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+    @keyframes armSwing { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+    /* Roller Skate & Marquee */
+    .skate-rail {
+      position: relative; width: 100%; height: 76px; overflow: hidden; margin-top: 10px;
+      border-bottom: 1px solid rgba(165, 138, 255, 0.25);
+      background: linear-gradient(to top, rgba(165, 138, 255, 0.08), transparent);
+    }
+    .skate-runner {
+      position: absolute; bottom: 4px; left: 0; width: 84px; height: 64px;
+      filter: drop-shadow(0 0 10px rgba(255,121,216,.7)) drop-shadow(0 0 18px rgba(165,138,255,.55));
+    }
+    .skate-wheel { transform-box: fill-box; transform-origin: center; animation: wheelSpin 0.6s linear infinite; }
+    @keyframes wheelSpin { to { transform: rotate(360deg); } }
+
+    .marquee {
+      position: relative; width: 100%; min-height: 205px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 20px 0 8px;
+    }
+    .marquee .track {
+      position: relative; display: flex; align-items: center; width: max-content; height: 35px;
+      flex-shrink: 0; gap: 45px; white-space: nowrap;
+    }
+    .marquee .track span { display: inline-block; flex-shrink: 0; color: #aebbd9; font-size: clamp(17px, 2vw, 25px); font-weight: 500; }
+    .marquee .track span.glow-keyword { color: var(--blue); text-shadow: 0 0 10px rgba(113,201,255,.65), 0 0 22px rgba(113,201,255,.35); }
+
+    /* 3D Stylistic Apartment Tower (matching rocket & skate shading) */
+    #projects {
+      padding: 88px 6% 120px; position: relative;
+      background: radial-gradient(ellipse at 50% 0%, rgba(113,201,255,.14), transparent 60%), #050816;
+    }
+    .projects-header { max-width: 680px; margin: 0 auto 48px; text-align: center; }
+    .projects-header h2 { font: 600 clamp(32px, 5vw, 62px) 'Space Grotesk'; letter-spacing: -2px; }
+    .projects-header h2 span { color: var(--blue); }
+    .projects-header .sub { color: #aebbd9; margin-top: 12px; font-size: 15px; line-height: 1.7; }
+
+    .apartment-tower {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      perspective: 1200px;
+    }
+
+    .tower-crown {
+      width: min(640px, 88%);
+      height: 54px;
+      margin: 0 auto -12px;
+      border-radius: 36px 36px 10px 10px;
+      background: linear-gradient(90deg, #4b5f82 0%, #98b4d8 22%, #ffffff 50%, #c4d6ec 78%, #455878 100%);
+      border: 2px solid rgba(113, 201, 255, 0.65);
+      border-bottom: none;
+      box-shadow: 0 -8px 28px rgba(113, 201, 255, 0.22), inset 0 5px 12px rgba(255,255,255,.85);
+      position: relative;
+      z-index: 2;
+    }
+
+    .apartment-facade {
+      position: relative;
+      z-index: 3;
+      padding: 44px 34px 38px;
+      border-radius: 32px;
+      transform: rotateX(2.5deg);
+      transform-style: preserve-3d;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 2px, transparent 2px 44px),
+        linear-gradient(90deg, #3c4f70 0%, #7d97bc 14%, #dce8f7 35%, #ffffff 50%, #bfd3ec 72%, #5e7499 90%, #384966 100%);
+      border: 2px solid rgba(113, 201, 255, 0.6);
+      box-shadow:
+        0 34px 86px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(113, 201, 255, 0.18),
+        inset 0 4px 16px rgba(255, 255, 255, 0.8),
+        inset 0 -14px 28px rgba(13, 30, 58, 0.55);
+    }
+
+    .apartment-facade::before,
+    .apartment-facade::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      width: 42px;
+      height: 150px;
+      background: linear-gradient(180deg, #ff79d8 0%, #a58aff 55%, #4b3996 100%);
+      border: 2px solid rgba(255, 214, 245, 0.55);
+      z-index: -1;
+      box-shadow: 0 0 22px rgba(165, 138, 255, 0.35);
+    }
+    .apartment-facade::before { left: -32px; clip-path: polygon(100% 0, 0 100%, 100% 100%); }
+    .apartment-facade::after { right: -32px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+
+    .apartment-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 28px;
+    }
+
+    .window-unit {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      border-radius: 26px;
+      padding: 12px;
+      background: linear-gradient(160deg, #ffffff 0%, #9ab4d6 55%, #475b7c 100%);
+      border: 2px solid rgba(113, 201, 255, 0.78);
+      box-shadow: 0 16px 30px rgba(5, 8, 22, 0.48), inset 0 2px 6px rgba(255, 255, 255, 0.9);
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease;
+    }
+    .window-unit:hover {
+      transform: translateY(-7px) scale(1.015);
+      box-shadow: 0 24px 42px rgba(0,0,0,.58), 0 0 28px rgba(113,201,255,.5);
+    }
+
+    .window-pane {
+      position: relative;
+      height: 198px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #132c50 0%, #070d1e 100%);
+      box-shadow: inset 0 10px 22px rgba(0,0,0,.62), inset 0 0 0 2px rgba(113,201,255,.35);
+    }
+
+    .curtain-left, .curtain-right {
+      position: absolute; top: 0; bottom: 0; width: 22%; z-index: 3; pointer-events: none;
+      transition: width 0.42s cubic-bezier(.22,1,.36,1);
+      background: repeating-linear-gradient(90deg, #4b6591 0 6px, #253654 6px 12px);
+      border-inline: 1px solid rgba(113, 201, 255, 0.35);
+    }
+    .curtain-left { left: 0; }
+    .curtain-right { right: 0; }
+    .window-unit:hover .curtain-left, .window-unit:hover .curtain-right { width: 7%; }
+
+    .window-interior { position: absolute; inset: 0; z-index: 1; }
+    .interior-0 { background: radial-gradient(circle at 50% 30%, rgba(155,225,255,.55), #0d1a33 75%); }
+    .interior-1 { background: radial-gradient(circle at 50% 30%, rgba(196,166,255,.55), #13112e 75%); }
+    .interior-2 { background: radial-gradient(circle at 50% 30%, rgba(255,214,145,.52), #1d182b 75%); }
+    .interior-3 { background: radial-gradient(circle at 50% 30%, rgba(113,201,255,.52), #0a1b33 75%); }
+    .interior-4 { background: radial-gradient(circle at 50% 30%, rgba(255,155,216,.48), #221230 75%); }
+    .interior-5 { background: radial-gradient(circle at 50% 30%, rgba(126,242,198,.48), #0b212b 75%); }
+
+    /* Plants gently sway as if air is coming */
+    .plant-sway {
+      transform-origin: 50% 100%;
+      animation: breezeSway 4.2s ease-in-out infinite alternate;
+    }
+    @keyframes breezeSway {
+      0% { transform: rotate(-2.2deg) skewX(-1deg); }
+      50% { transform: rotate(1.4deg) skewX(0.8deg); }
+      100% { transform: rotate(3deg) skewX(1.6deg); }
+    }
+
+    /* Turtle slowly walks left/right away from hover */
+    .turtle-prop {
+      position: absolute; bottom: 10px; left: 50%; z-index: 2; pointer-events: none;
+      transform: translateX(-50%);
+      transition: transform 1.6s cubic-bezier(.35,.05,.25,1);
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.55));
+    }
+
+    /* Flying cat that leaps between windows on hover */
+    .leaping-cat {
+      position: fixed;
+      width: 68px;
+      height: 68px;
+      left: 0; top: 0;
+      z-index: 32;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(255,121,216,.45));
+      transition: opacity 0.18s ease;
+    }
+
+    .window-prop {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 8px rgba(175,236,255,.32));
+    }
+
+    /* Courtyard Dock & Airlock Gate */
+    .courtyard-row {
+      max-width: 1120px; margin: 28px auto 0;
+      display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 24px; align-items: end;
+    }
+    .apartment-gate { display: flex; align-items: flex-end; height: 178px; padding: 0 6px; }
+    .apartment-gate .pillar {
+      width: 34px; height: 100%; border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(90deg, #4b5f82 0%, #eef6ff 45%, #7f98bd 82%, #455878 100%);
+      border: 1px solid rgba(113,201,255,.55);
+      box-shadow: inset 0 3px 8px rgba(255,255,255,.65), 0 12px 26px rgba(0,0,0,.5);
+    }
+    .apartment-gate .gate-bars {
+      flex: 1; height: 84%; border-top: 5px solid #71c9ff; border-bottom: 4px solid #71c9ff;
+      background: repeating-linear-gradient(90deg, transparent 0 11px, #2a3c5c 11px 16px);
+      box-shadow: inset 0 0 16px rgba(113,201,255,.25);
+    }
+
+    .pool-deck {
+      position: relative; height: 186px; border-radius: 22px; padding: 18px 18px 0;
+      background: linear-gradient(170deg, #b8cde6 0%, #6f88ad 60%, #3d4f70 100%);
+      border: 2px solid rgba(113,201,255,.65);
+      box-shadow: 0 20px 44px rgba(0,0,0,.52), inset 0 3px 8px rgba(255,255,255,.65);
+      overflow: visible; z-index: 6;
+    }
+    .diving-board {
+      position: relative; width: 108px; height: 12px; margin-left: 16px; border-radius: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #71c9ff 100%);
+      box-shadow: 0 8px 16px rgba(0,0,0,.4), 0 0 14px rgba(113,201,255,.45);
+    }
+
+    .scuba-diver {
+      position: fixed; width: 66px; height: 86px; left: 0; top: 0; z-index: 30;
+      pointer-events: none; opacity: 0; transform-origin: 50% 50%;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(113,201,255,.55));
+      transition: opacity 0.2s ease;
+    }
+
+    .pool-water {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 86px; border-radius: 0 0 20px 20px;
+      background: linear-gradient(180deg, rgba(113,201,255,.82) 0%, rgba(19,78,138,.94) 55%, rgba(6,24,52,.98) 100%);
+      border-top: 3px solid rgba(220,248,255,.92);
+      box-shadow: inset 0 10px 24px rgba(255,255,255,.35); overflow: hidden;
+    }
+    .pool-ripple {
+      position: absolute; right: 26%; top: 6px; width: 32px; height: 10px; border-radius: 50%;
+      border: 2.5px solid rgba(255,255,255,.95); opacity: 0; transform: translate(-50%, -50%) scale(.4);
+    }
+
+    /* Next Section: Contact Me */
+    #contact {
+      position: relative;
+      min-height: 86vh;
+      padding: 112px 8% 120px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(113, 201, 255, 0.22), transparent 58%),
+        linear-gradient(180deg, #092447 0%, #051329 55%, #050816 100%);
+      border-top: 2px solid rgba(113, 201, 255, 0.45);
+      overflow: hidden;
+    }
+    .contact-inner { position: relative; z-index: 2; max-width: 760px; }
+    .contact-inner h2 { font: 600 clamp(34px, 5vw, 60px) 'Space Grotesk'; margin-top: 10px; letter-spacing: -1.5px; }
+    .contact-inner h2 span { color: var(--blue); }
+    .contact-inner .lead { color: #b7d7f7; margin-top: 14px; font-size: 16px; line-height: 1.75; }
+
+    .contact-form {
+      margin-top: 32px;
+      display: grid;
+      gap: 16px;
+      max-width: 580px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(113, 201, 255, 0.35);
+      background: rgba(8, 22, 46, 0.72);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 14px rgba(113, 201, 255, 0.25);
+    }
+    .contact-submit {
+      width: fit-content;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(113, 201, 255, 0.65);
+      background: linear-gradient(90deg, rgba(113,201,255,.28), rgba(165,138,255,.28));
+      color: var(--white);
+      font: 600 14px 'Space Grotesk';
+      cursor: pointer;
+    }
+    .contact-status { font-size: 13.5px; color: var(--blue); min-height: 20px; }
+
+    .bubble {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 29;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(113,201,255,.25));
+      border: 1px solid rgba(220,248,255,.75);
+      animation: bubbleRise 1.1s ease-out forwards;
+    }
+    @keyframes bubbleRise {
+      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.5); }
+      100% { opacity: 0; transform: translate(-50%, -150%) scale(1.35); }
+    }
+
+    @media (max-width: 820px) {
+      .courtyard-row { grid-template-columns: 1fr; }
+      .apartment-facade::before, .apartment-facade::after { display: none; }
+    }
+    @media (max-width: 700px) {
+      .intro { left: 7%; top: 15%; right: 7%; }
+      h1 { letter-spacing: -2px; }
+      .earth, .earth-container { width: min(92vw, 68vh); height: min(92vw, 68vh); top: 86%; }
+      .apartment-facade { padding: 30px 18px; }
+    }
+  </style>
 </head>
 
 <body>
+  <section class="space-section" id="home">
+    <div class="scene">
+      <nav><div class="logo">DHK<span>.</span></div></nav>
+      <div class="stars" id="stars"></div>
 
-<section class="space-section" id="home">
-  <div class="scene">
-
-    <nav>
-      <div class="logo">DHK<span>.</span></div>
-      <div>
-      </div>
-    </nav>
-
-    <div class="stars" id="stars"></div>
-
-    <div class="intro">
-      <div class="eyebrow">✦ WELCOME TO MY UNIVERSE</div>
-
-      <h1>
-        Hello, World!<br>
-        I'm <span>Divya.</span>
-      </h1>
-
-      <div class="scroll-hint">
-        नमस्ते · നമസ്കാരം · வணக்கம் · నమస్కారం
+      <div class="intro">
+        <div class="eyebrow">✦ WELCOME TO MY UNIVERSE</div>
+        <h1>Hello, World!<br>I'm <span>Divya.</span></h1>
+        <div class="scroll-hint">नमस्ते · നമസ്കാരം · வணக்கம் · నమస్కారం</div>
       </div>
 
-      <!--<p class="description">
-        I build technology, explore artificial intelligence
-        and bring people together through the power of
-        communication.
-      </p>
+      <div class="shooting-star" id="shootingStar"></div>
+      <div class="earth-container"><canvas id="earthCanvas"></canvas></div>
 
-      <div class="roles">
-        <span>⌘ Software Engineer</span>
-        <span>✧ AI Innovator</span>
-        <span>🎙 Host & Emcee</span>
+      <div class="earth">
+        <div class="earth-clouds"></div>
+        <div class="earth-content">
+          <h2>One universe. Infinite possibilities.</h2>
+          <p>Curiosity is my compass. Creation is my journey.</p>
+        </div>
       </div>
-    -->
-      <!--
-      <div class="scroll-hint">
-        SCROLL TO EXPLORE MY ALTERNATE UNIVERSE ↓
-      </div>
-      -->
+
+      <svg class="astronaut" id="astronaut" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="suitGrad" cx="35%" cy="25%" r="75%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#dce8f7"/><stop offset="100%" stop-color="#8ba6ca"/>
+          </radialGradient>
+        </defs>
+        <rect id="backpack" x="16" y="40" width="18" height="35" rx="7" fill="#a9b8d3" stroke="#eaf5ff" stroke-width="2"/>
+        <rect x="31" y="39" width="40" height="47" rx="15" fill="url(#suitGrad)" stroke="#a9d9ff" stroke-width="2"/>
+        <circle cx="51" cy="27" r="25" fill="url(#suitGrad)" stroke="#fff" stroke-width="3"/>
+        <ellipse cx="51" cy="27" rx="17" ry="16" fill="#132c50" stroke="#78caff" stroke-width="3"/>
+        <path d="M39 19 Q49 10 61 20" stroke="#b5eaff" stroke-width="3" fill="none" opacity=".8"/>
+        <g id="arms">
+          <path d="M31 48 L17 69 L25 76" stroke="#e8edf6" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M69 48 L83 66 L77 73" stroke="#e8edf6" stroke-width="12" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="leftLeg">
+          <path d="M42 84 L36 105" stroke="#e8edf6" stroke-width="13" stroke-linecap="round"/>
+          <ellipse cx="32" cy="108" rx="13" ry="7" fill="#8ba6ca"/>
+        </g>
+        <g id="rightLeg">
+          <path d="M61 84 L69 103" stroke="#e8edf6" stroke-width="13" stroke-linecap="round"/>
+          <ellipse cx="73" cy="106" rx="13" ry="7" fill="#8ba6ca"/>
+        </g>
+        <circle cx="52" cy="56" r="7" fill="#71c9ff"/>
+        <rect x="42" y="70" width="20" height="7" rx="3" fill="#8297b8"/>
+      </svg>
     </div>
-
-    <!--<div class="mic">🎙️</div>-->
-
-    <div class="shooting-star" id="shootingStar"></div>
-
-<div class="earth-container">
-    <canvas id="earthCanvas"></canvas>
-</div>
-
-<div class="earth">
-
-    <div class="earth-surface"></div>
-  
-    <div class="earth-land"></div>
-  
-    <div class="earth-cloud-layer">
-      <span class="cloud cloud-one"></span>
-      <span class="cloud cloud-two"></span>
-      <span class="cloud cloud-three"></span>
-      <span class="cloud cloud-four"></span>
-    </div>
-  
-    <div class="earth-atmosphere"></div>
-    
-    <div class="earth-content">
-      <h2>One universe. Infinite possibilities.</h2>
-      <p>Curiosity is my compass. Creation is my journey.</p>
-    </div>
-    <div class="earth-bottom-fade"></div>
-  
-  </div>
-  
-
-    <!-- Astronaut follows a curved path -->
-    <svg class="astronaut" id="astronaut"
-         viewBox="0 0 100 120"
-         xmlns="http://www.w3.org/2000/svg">
-
-      <!-- Backpack -->
-      <rect id="backpack" x="16" y="40" width="18" height="35"
-            rx="7" fill="#a9b8d3" stroke="#eaf5ff" stroke-width="2"/>
-
-      <!-- Body -->
-      <rect x="31" y="39" width="40" height="47"
-            rx="15" fill="#e8edf6" stroke="#a9d9ff" stroke-width="2"/>
-
-      <!-- Helmet -->
-      <circle cx="51" cy="27" r="25"
-              fill="#dce8f7" stroke="#fff" stroke-width="3"/>
-
-      <ellipse cx="51" cy="27" rx="17" ry="16"
-               fill="#132c50" stroke="#78caff" stroke-width="3"/>
-
-      <path d="M39 19 Q49 10 61 20"
-            stroke="#b5eaff" stroke-width="3"
-            fill="none" opacity=".8"/>
-
-      <!-- Arms -->
-      <g id="arms">
-        <path d="M31 48 L17 69 L25 76"
-              stroke="#e8edf6" stroke-width="12"
-              fill="none" stroke-linecap="round"/>
-      
-        <path d="M69 48 L83 66 L77 73"
-              stroke="#e8edf6" stroke-width="12"
-              fill="none" stroke-linecap="round"/>
-      </g>
-
-      <!-- Legs -->
-      <g id="leftLeg">
-        <path d="M42 84 L36 105"
-              stroke="#e8edf6" stroke-width="13"
-              stroke-linecap="round"/>
-        <ellipse cx="32" cy="108" rx="13" ry="7"
-                 fill="#8ba6ca"/>
-      </g>
-      
-      <g id="rightLeg">
-        <path d="M61 84 L69 103"
-              stroke="#e8edf6" stroke-width="13"
-              stroke-linecap="round"/>
-        <ellipse cx="73" cy="106" rx="13" ry="7"
-                 fill="#8ba6ca"/>
-      </g>
-
-      <!-- Boots -->
-      <ellipse cx="32" cy="108" rx="13" ry="7"
-               fill="#8ba6ca"/>
-      <ellipse cx="73" cy="106" rx="13" ry="7"
-               fill="#8ba6ca"/>
-
-      <!-- Suit details -->
-      <circle cx="52" cy="56" r="7" fill="#71c9ff"/>
-      <rect x="42" y="70" width="20" height="7"
-            rx="3" fill="#8297b8"/>
-
-    </svg>
-
-  </div>
-</section>
-
-<section id="about" style="
-  padding:120px 10%;
-  background:#050816;
-  position:relative;
-">
-  <p style="color:#71c9ff;letter-spacing:4px;font-size:11px">
-    THE JOURNEY CONTINUES
-  </p>
-  <h2 style="font:600 clamp(35px,6vw,70px) 'Space Grotesk';
-             margin-top:20px">
-    Beyond the <span style="color:#71c9ff">horizon.</span>
-  </h2>
-  <p style="color:#aebbd9;max-width:550px;line-height:2;margin-top:25px">
-    Every experience, every idea and every challenge
-    has been another step in my journey.
-    There's much more to explore.
-  </p>
-</section>
-
-
-<section class="marquee" aria-label="Technical skills and expertise">
-
-    <!-- ROW 1 -->
-    <div class="track" data-dir="-1">
-  
-      <span>C</span>
-      <span>C++</span>
-      <span>Python</span>
-      <span>Java</span>
-      <span>SQL</span>
-      <span>Data Structures & Algorithms</span>
-      <span>Object-Oriented Programming</span>
-      <span>Clean Code</span>
-      <span>SOLID Principles</span>
-      <span>Test-Driven Development</span>
-      <span>Software Refactoring</span>
-      <span>Linux</span>
-      <span>Linux Debugging</span>
-      <span>Root Cause Analysis</span>
-      <span>System Software</span>
-      <span>Functional Modeling</span>
-      <span>Firmware Development</span>
-      <span>Firmware Integration</span>
-      <span>Pre-Silicon Validation</span>
-      <span>Intel Simics</span>
-      <span>Platform Bring-up</span>
-      <span>BIOS</span>
-      <span>Linux Boot</span>
-      <span>SPI</span>
-      <span>eSPI</span>
-      <span>DMA</span>
-      <span>NVMe</span>
-      <span>VMD</span>
-      <span>PCIe</span>
-      <span>Hardware-Software Integration</span>
-      <span>Virtual Platforms</span>
-      <span>System Debugging</span>
-      <span>Unit Testing</span>
-      <span>Integration Testing</span>
-      <span>Functional Testing</span>
-      <span>Test Automation</span>
-      <span>Code Review</span>
-  
-    </div>
-  
-    <!-- ROW 2 -->
-    <div class="track" data-dir="1">
-  
-      <span>Artificial Intelligence</span>
-      <span>Machine Learning</span>
-      <span>Deep Learning</span>
-      <span>Generative AI</span>
-      <span>Agentic AI</span>
-      <span>AI Agents</span>
-      <span>Multi-Agent Systems</span>
-      <span>Prompt Engineering</span>
-      <span>Agent Development Kit</span>
-      <span>AI Research Agents</span>
-      <span>Computer Vision</span>
-      <span>Image Processing</span>
-      <span>Natural Language Processing</span>
-  
-    </div>
-  
-    <!-- ROW 3 -->
-    <div class="track" data-dir="-1">
-  
-      <span>Google Cloud Platform</span>
-      <span>DevOps</span>
-      <span>CI/CD</span>
-      <span>GitHub Actions</span>
-      <span>Jenkins</span>
-      <span>Cloud Build</span>
-      <span>Event-Driven Architecture</span>
-      <span>Workflow Automation</span>
-      <span>Git</span>
-      <span>GitHub</span>
-      <span>MySQL</span>
-      <span>PostgreSQL</span>
-      <span>Oracle</span>
-      <span>MongoDB</span>
-      <span>Cassandra</span>
-      <span>CouchDB</span>
-      <span>Neo4j</span>
-      <span>Redis</span>
-  
-    </div>
-  
-    <!-- ROW 4 -->
-    <div class="track" data-dir="1">
-
-      <span>Technical Ownership</span>
-      <span>Cross-Functional Collaboration</span>
-      <span>Public Speaking</span>
-      <span>Community Leadership</span>
-      <span>Event Management</span>
-      <span>Developer Productivity</span>
-      <span>Engineering Enablement</span>
-      <span>Research & Innovation</span>
-      <span>Open Source</span>
-      <span>Software Craftsmanship</span>
-  
-    </div>
-  
   </section>
-  
 
-<script>
-
-// Generate stars
-
-// Generate magical twinkling stars
-
-const stars = document.getElementById("stars");
-
-for (let i = 0; i < 180; i++) {
-
-  const star = document.createElement("div");
-
-  star.classList.add("star");
-
-  // Random star sizes
-  const sizes = ["small", "medium", "large"];
-  const randomSize = sizes[
-    Math.floor(Math.random() * sizes.length)
-  ];
-
-  star.classList.add(randomSize);
-
-  // Some stars sparkle more brightly
-  if (Math.random() > 0.85) {
-    star.classList.add("sparkle");
-  }
-
-  // Random positioning
-  star.style.left = Math.random() * 100 + "%";
-  star.style.top = Math.random() * 100 + "%";
-
-  // Random animation timing
-  star.style.animationDuration =
-    (1.5 + Math.random() * 4) + "s";
-
-  star.style.animationDelay =
-    (Math.random() * 5) + "s";
-
-  stars.appendChild(star);
-}
-
-
-// Scroll-driven astronaut animation
-
-const section = document.querySelector(".space-section");
-const scene = document.querySelector(".scene");
-const astronaut = document.getElementById("astronaut");
-const shootingStar = document.getElementById("shootingStar");
-const about = document.getElementById("about");
-
-let ticking = false;
-
-function clamp(value, min, max) {
-  return Math.max(min, Math.min(max, value));
-}
-
-function smoothStep(value) {
-  return value * value * (3 - 2 * value);
-}
-
-function updateScene() {
-  const rect = section.getBoundingClientRect();
-
-  const maxScroll = Math.max(
-    1,
-    section.offsetHeight - window.innerHeight
-  );
-
-  const progress = clamp(
-    -rect.top / maxScroll,
-    0,
-    1
-  );
-
-  const width = scene.clientWidth;
-  const height = scene.clientHeight;
-
-  const earth = document.querySelector(".earth");
-  const earthRect = earth.getBoundingClientRect();
-  const sceneRect = scene.getBoundingClientRect();
-
-  // Actual hemisphere dimensions
-  const radiusX = earthRect.width / 2;
-  const radiusY = earthRect.height / 2;
-
-  const centerX = earthRect.left - sceneRect.left + radiusX;
-  const earthTop = earthRect.top - sceneRect.top;
-
-  // PHASE 1: WALK ALONG THE EARTH (0 -> 0.68)
-  const exitStart = 0.68;
-  const walkProgress = smoothStep(clamp(progress / exitStart, 0, 1));
-
-  const theta = walkProgress * 1.15;
-  const x = centerX + radiusX * Math.sin(theta);
-  const surfaceY = earthTop + radiusY * (1 - Math.cos(theta));
-
-  const rotation =
-    Math.atan2(
-      radiusY * Math.sin(theta),
-      radiusX * Math.cos(theta)
-    ) * (180 / Math.PI);
-
-  const bounce =
-    progress < exitStart
-      ? Math.abs(Math.sin(progress * 90)) * 3
-      : 0;
-
-  // PHASE 2: PIXELATE, FALL & FADE TOWARD BOTTOM (0.68 -> 1.0)
-  const fallProgress = clamp(
-    (progress - exitStart) / (1 - exitStart),
-    0,
-    1
-  );
-
-  // Gravity-like acceleration downward + slight outward drift
-  const gravityDrop = fallProgress * fallProgress * (height * 0.45);
-  const driftX = smoothStep(fallProgress) * (width * 0.04);
-
-  const finalX = x + driftX;
-  const finalY = surfaceY + gravityDrop;
-
-  astronaut.classList.remove("walking", "flying", "sitting");
-
-  if (progress < exitStart) {
-    astronaut.classList.add("walking");
-    astronaut.classList.remove("dissolving");
-  } else {
-    astronaut.classList.add("dissolving");
-  }
-
-  astronaut.style.left = finalX + "px";
-  astronaut.style.top =
-    (progress < exitStart ? surfaceY + bounce : finalY) + "px";
-
-  astronaut.style.transform =
-    progress < exitStart
-      ? `translate(-50%, -100%) rotate(${rotation}deg)`
-      : `translate(-50%, -100%) rotate(${rotation + fallProgress * 32}deg) scale(${1 - fallProgress * 0.18})`;
-
-  // Fade out smoothly as it falls toward the bottom
-  astronaut.style.opacity =
-    progress < exitStart
-      ? 1
-      : 1 - smoothStep(fallProgress);
-
-  // Shooting star
-  const starProgress = clamp(
-    (progress - 0.12) / 0.48,
-    0,
-    1
-  );
-
-  shootingStar.style.opacity =
-    starProgress > 0 && starProgress < 1 ? 1 : 0;
-
-  shootingStar.style.left =
-    (90 - starProgress * 110) + "%";
-
-  shootingStar.style.top =
-    (12 + starProgress * 30) + "%";
-
-  ticking = false;
-}
-
-window.addEventListener("scroll", () => {
-  if (!ticking) {
-    requestAnimationFrame(updateScene);
-    ticking = true;
-  }
-});
-
-window.addEventListener("resize", updateScene);
-
-updateScene();
-
-
-document.querySelectorAll(".marquee .track").forEach((track) => {
-
-// Duplicate content for seamless infinite scrolling
-if (!track.dataset.initialized) {
-  track.innerHTML += track.innerHTML;
-  track.dataset.initialized = "true";
-}
-
-const direction = Number(track.dataset.dir) || -1;
-
-let position = 0;
-const speed = 0.5;
-
-function animate() {
-  position += speed * direction;
-
-  const halfWidth = track.scrollWidth / 2;
-
-  if (direction < 0 && Math.abs(position) >= halfWidth) {
-    position = 0;
-  }
-
-  if (direction > 0 && position >= 0) {
-    position = -halfWidth;
-  }
-
-  track.style.transform = `translate3d(${position}px, 0, 0)`;
-
-  requestAnimationFrame(animate);
-}
-
-// Start right-moving rows at their loop position
-if (direction > 0) {
-  position = -track.scrollWidth / 2;
-}
-
-animate();
-
-});
-
-
-
-</script>
-
+  <!-- Curved relay rocket fed by astronaut dust -->
+  <svg id="relayRocket" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="hullGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#dce8f7"/><stop offset="100%" stop-color="#8ba6ca"/>
+      </linearGradient>
+    </defs>
+    <path id="rocketFlame" d="M30 82 Q40 118 50 82 Z" fill="#71c9ff" opacity="0.9"/>
+    <path d="M35 82 Q40 106 45 82 Z" fill="#ffffff"/>
+    <path d="M40 8 C56 26 60 52 56 82 L24 82 C20 52 24 26 40 8 Z" fill="url(#hullGrad)" stroke="#71c9ff" stroke-width="2.5"/>
+    <circle cx="40" cy="42" r="9" fill="#132c50" stroke="#71c9ff" stroke-width="2.5"/>
+    <path d="M24 68 L10 88 L24 84 Z" fill="#a58aff"/>
+    <path d="M56 68 L70 88 L56 84 Z" fill="#a58aff"/>
+  </svg>
+
+  <div class="rocket-ladder" id="rocketLadder" aria-hidden="true"></div>
+
+  <section id="about">
+    <p style="color:#71c9ff;letter-spacing:4px;font-size:11px">THE JOURNEY CONTINUES</p>
+    <h2 style="font:600 clamp(35px,6vw,70px) 'Space Grotesk';margin-top:20px">
+      <span id="beyondWord">Beyond</span> the <span style="color:#71c9ff">horizon.</span>
+    </h2>
+    <p style="color:#aebbd9;max-width:550px;line-height:2;margin-top:20px">
+      Every experience, every idea and every challenge has been another step in my journey. There's much more to explore.
+    </p>
+
+    <div class="education-stack" aria-label="Education timeline">
+      <article class="edu-entry">
+        <span class="edu-year">2024–2026</span>
+        <h3>National Institute of Technology, Puducherry</h3>
+        <p class="degree">Master of Technology - Computer Science and Engineering</p>
+        <div class="edu-details">
+          <strong>Achievements:</strong> 
+          Academic Gold Medalist and Batch Topper
+          Highest Placement Package of the Class of 2026
+          Cracked two on-campus placement offers from product-based companies in the first semester
+          Highest GPA across all semesters
+          Qualified GATE CS &amp; GATE DA<br>
+          <strong>Roles &amp; Responsibilities:</strong> 
+          Placement Representative - M. Tech and M. Sc 2026 Batch
+          Class Representative - M. Tech CSE
+          Anchor, host, organizer for multiple cultural events at university
+        </div>
+      </article>
+
+      <article class="edu-entry">
+        <span class="edu-year">2020–2024</span>
+        <h3>Jawaharlal Nehru Technological University, Hyderabad</h3>
+        <p class="degree">Bachelor of Technology - Computer Science and Engineering · Specialization: Artificial Intelligence &amp; Machine Learning</p>
+        <div class="edu-details">
+          <strong>Roles &amp; Responsibilities:</strong>
+          Designed and Executed the First Institutional Student Council
+          Project Leader, Peer Mentor, and Hackathon Organizer
+          Anchor, host, organizer for various college events and workshops with 3000+ attendees.
+        </div>
+      </article>
+
+      <article class="edu-entry">
+        <span class="edu-year">2020</span>
+        <h3>Chinmaya Vidyalaya, Hyderabad</h3>
+        <p class="degree">Board: Central Board of Secondary Education (CBSE) · CBSE 12th - Science</p>
+        <div class="edu-details">
+          <strong>Achievements:</strong> 
+          Gold Medal in Physics, Computer Science
+          Graduated as Miss Chinmaya<br>
+          <strong>Roles &amp; Responsibilities:</strong> 
+          Achor and host for farewell and cultural events.
+          Active participant in clubs and inter-school competitions.
+        </div>
+      </article>
+
+      <article class="edu-entry">
+        <span class="edu-year">2018</span>
+        <h3>Chinmaya Vidyalaya, Hyderabad</h3>
+        <p class="degree">Board: Central Board of Secondary Education (CBSE) · CBSE 10th</p>
+        <div class="edu-details">
+          <strong>Achievements:</strong> 
+          Gold Medal in Hindi<br>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Pink/purple roller skate above the marquee -->
+  <div class="skate-rail" id="skating" aria-hidden="true">
+    <svg class="skate-runner" id="skateRunner" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff79d8"/><stop offset="100%" stop-color="#a58aff"/>
+        </linearGradient>
+      </defs>
+      <path d="M24 14 L54 14 L58 46 L96 52 C104 54 106 64 96 66 L22 66 L20 20 Z" fill="url(#skateGrad)" stroke="#ffd6f5" stroke-width="2"/>
+      <rect x="22" y="10" width="34" height="10" rx="4" fill="#f4f5ff"/>
+      <path d="M56 26 L68 28 M57 34 L70 36 M58 42 L73 44" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <rect x="24" y="66" width="74" height="6" rx="3" fill="#d9e2ff"/>
+      <g class="skate-wheel"><circle cx="34" cy="78" r="7" fill="#ff79d8" stroke="#fff" stroke-width="1.5"/></g>
+      <g class="skate-wheel"><circle cx="61" cy="78" r="7" fill="#a58aff" stroke="#fff" stroke-width="1.5"/></g>
+      <g class="skate-wheel"><circle cx="88" cy="78" r="7" fill="#ff79d8" stroke="#fff" stroke-width="1.5"/></g>
+    </svg>
+  </div>
+
+  <section class="marquee" aria-label="Technical skills and expertise">
+    <div class="track" data-dir="-1">
+      <span class="glow-keyword">C</span><span>C++</span><span class="glow-keyword">Python</span><span>Java</span><span class="glow-keyword">SQL</span>
+      <span>Data Structures &amp; Algorithms</span><span class="glow-keyword">Object-Oriented Programming</span>
+      <span>Clean Code</span><span class="glow-keyword">SOLID Principles</span><span>Test-Driven Development</span>
+      <span class="glow-keyword">Software Refactoring</span><span>Linux</span><span class="glow-keyword">Linux Debugging</span>
+      <span>Root Cause Analysis</span><span class="glow-keyword">System Software</span><span>Functional Modeling</span>
+      <span class="glow-keyword">Firmware Development</span><span>Firmware Integration</span><span class="glow-keyword">Pre-Silicon Validation</span>
+      <span>Intel Simics</span><span class="glow-keyword">Platform Bring-up</span><span>BIOS</span><span class="glow-keyword">Linux Boot</span>
+      <span>SPI</span><span class="glow-keyword">eSPI</span><span>DMA</span><span class="glow-keyword">NVMe</span><span class="glow-keyword">VMD</span><span>PCIe</span>
+      <span class="glow-keyword">Hardware-Software Integration</span><span>Virtual Platforms</span><span class="glow-keyword">System Debugging</span>
+      <span>Unit Testing</span><span class="glow-keyword">Integration Testing</span><span class="glow-keyword">Functional Testing</span>
+      <span class="glow-keyword">Test Automation</span><span>Code Review</span>
+    </div>
+    <div class="track" data-dir="1">
+      <span class="glow-keyword">Artificial Intelligence</span><span>Machine Learning</span><span class="glow-keyword">Deep Learning</span>
+      <span>Generative AI</span><span class="glow-keyword">Agentic AI</span><span>AI Agents</span><span class="glow-keyword">Multi-Agent Systems</span>
+      <span>Prompt Engineering</span><span class="glow-keyword">Agent Development Kit</span><span>AI Research Agents</span>
+      <span class="glow-keyword">Computer Vision</span><span>Image Processing</span><span class="glow-keyword">Natural Language Processing</span>
+    </div>
+    <div class="track" data-dir="-1">
+      <span class="glow-keyword">Google Cloud Platform</span><span>DevOps</span><span class="glow-keyword">CI/CD</span><span>GitHub Actions</span>
+      <span class="glow-keyword">Jenkins</span><span>Cloud Build</span><span class="glow-keyword">Event-Driven Architecture</span>
+      <span>Workflow Automation</span><span class="glow-keyword">Git</span><span>GitHub</span><span class="glow-keyword">MySQL</span><span>PostgreSQL</span>
+      <span class="glow-keyword">Oracle</span><span>MongoDB</span><span>Cassandra</span><span>CouchDB</span><span>Neo4j</span><span>Redis</span>
+    </div>
+    <div class="track" data-dir="1">
+      <span class="glow-keyword">Technical Ownership</span><span>Cross-Functional Collaboration</span><span class="glow-keyword">Public Speaking</span>
+      <span>Community Leadership</span><span class="glow-keyword">Event Management</span><span class="glow-keyword">Developer Productivity</span>
+      <span>Engineering Enablement</span><span class="glow-keyword">Research &amp; Innovation</span><span class="glow-keyword">Open Source</span>
+      <span>Software Craftsmanship</span>
+    </div>
+  </section>
+
+  <!-- 3D Stylistic Apartment Tower -->
+  <section id="projects" aria-label="Project windows">
+    <div class="projects-header">
+      <p class="eyebrow">✦ PROJECTS</p>
+      <h2>Peek into my project <span>pages.</span></h2>
+      <p class="sub">Hover a window to draw back the shutters; hover the cat's window to watch it leap across panes.</p>
+    </div>
+
+    <div class="apartment-tower">
+      <div class="tower-crown" aria-hidden="true"></div>
+      <div class="apartment-facade">
+        <div class="apartment-grid" id="apartmentGrid">
+          <a class="window-unit" data-win="0" href="https://divziv.github.io/agriflow/" target="_blank" rel="noopener noreferrer" aria-label="Project 1">
+            <div class="window-pane">
+              <div class="window-interior interior-0"></div>
+              <span class="curtain-left"></span><span class="curtain-right"></span>
+              <svg class="window-prop plant-sway" width="62" height="62" viewBox="0 0 64 64">
+                <defs><linearGradient id="pot1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f2a682"/><stop offset="100%" stop-color="#9e4d2e"/></linearGradient></defs>
+                <path d="M20 42h24l-3 16H23z" fill="url(#pot1)" stroke="#ffd8c2" stroke-width="1.5"/>
+                <path d="M32 42C32 27 18 22 14 29c9 3 14 8 18 13zm0 0c0-15 14-20 18-13-9 3-14 8-18 13zm0 0V17" stroke="#6ee7b7" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <a class="window-unit" data-win="1" href="https://divziv.github.io/qos-qoe-studio/" target="_blank" rel="noopener noreferrer" aria-label="Project 2">
+            <div class="window-pane">
+              <div class="window-interior interior-1"></div>
+              <span class="curtain-left"></span><span class="curtain-right"></span>
+              <svg class="window-prop cat-anchor" id="catAnchor" width="60" height="60" viewBox="0 0 64 64">
+                <defs><radialGradient id="catG" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffe1c2"/><stop offset="100%" stop-color="#d48955"/></radialGradient></defs>
+                <ellipse cx="32" cy="43" rx="13" ry="12" fill="url(#catG)" stroke="#fff3e6" stroke-width="1.5"/>
+                <circle cx="32" cy="27" r="11" fill="url(#catG)" stroke="#fff3e6" stroke-width="1.5"/>
+                <path d="M22 22l2-11 8 7zm20 0l-2-11-8 7z" fill="url(#catG)"/>
+                <circle cx="28" cy="27" r="2" fill="#182138"/><circle cx="36" cy="27" r="2" fill="#182138"/>
+              </svg>
+            </div>
+          </a>
+
+          <a class="window-unit" data-win="2" href="https://divziv.github.io/response-classifier/" target="_blank" rel="noopener noreferrer" aria-label="Project 3">
+            <div class="window-pane">
+              <div class="window-interior interior-2"></div>
+              <span class="curtain-left"></span><span class="curtain-right"></span>
+              <svg class="turtle-prop" id="turtleProp" width="68" height="52" viewBox="0 0 72 56">
+                <defs><radialGradient id="shellG" cx="38%" cy="28%" r="70%"><stop offset="0%" stop-color="#9cf2cf"/><stop offset="100%" stop-color="#2e8b69"/></radialGradient></defs>
+                <path d="M14 39c0-16 11-24 22-24s22 8 22 24z" fill="url(#shellG)" stroke="#d7fff0" stroke-width="1.8"/>
+                <circle cx="59" cy="35" r="6.5" fill="#7ce0b8" stroke="#e8fff6" stroke-width="1.4"/>
+                <rect x="21" y="39" width="7" height="9" rx="3.5" fill="#3a9b78"/><rect x="44" y="39" width="7" height="9" rx="3.5" fill="#3a9b78"/>
+              </svg>
+            </div>
+          </a>
+
+          <a class="window-unit" data-win="3" href="https://divziv.github.io/platform-bringup/" target="_blank" rel="noopener noreferrer" aria-label="Project 4">
+            <div class="window-pane">
+              <div class="window-interior interior-3"></div>
+              <span class="curtain-left"></span><span class="curtain-right"></span>
+              <svg class="window-prop" width="64" height="60" viewBox="0 0 72 64">
+                <path d="M34 36L23 57M34 36l13 21M34 36v21" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M16 32L55 12l6 11-39 20z" fill="#71c9ff" stroke="#ffffff" stroke-width="2.2"/>
+                <circle cx="36" cy="36" r="4" fill="#a58aff"/>
+              </svg>
+            </div>
+          </a>
+
+          <a class="window-unit" data-win="4" href="https://divziv.github.io/visual-coding-blocks/" target="_blank" rel="noopener noreferrer" aria-label="Project 5">
+            <div class="window-pane">
+              <div class="window-interior interior-4"></div>
+              <span class="curtain-left"></span><span class="curtain-right"></span>
+              <svg class="window-prop plant-sway" width="62" height="62" viewBox="0 0 64 64">
+                <circle cx="23" cy="33" r="10" fill="#4ade80"/><circle cx="41" cy="33" r="10" fill="#16a34a"/><circle cx="32" cy="23" r="11" fill="#bbf7d0"/>
+                <rect x="22" y="42" width="20" height="13" rx="4" fill="#d99b78" stroke="#ffe4d1" stroke-width="1.4"/>
+              </svg>
+            </div>
+          </a>
+
+          <a class="window-unit" data-win="5" href="https://divziv.github.io/rapid-prototypes/" target="_blank" rel="noopener noreferrer" aria-label="Project 6">
+            <div class="window-pane">
+              <div class="window-interior interior-5"></div>
+              <span class="curtain-left"></span><span class="curtain-right"></span>
+              <svg class="window-prop plant-sway" width="62" height="62" viewBox="0 0 64 64">
+                <path d="M21 43h22l-2.5 14h-17z" fill="#c28367" stroke="#ffdfd1" stroke-width="1.4"/>
+                <path d="M32 42L20 29l12 5 12-5-12 13zm0-7l-7-15 7 7 7-7-7 15z" fill="#6ee7b7"/>
+              </svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="courtyard-row">
+      <div class="apartment-gate" aria-label="apartment courtyard gate">
+        <div class="pillar"></div><div class="gate-bars"></div><div class="pillar"></div>
+      </div>
+
+      <div class="pool-deck" id="poolDeck">
+        <div class="diving-board"></div>
+        <div class="pool-water"><div class="pool-ripple" id="poolRipple"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaping cat sprite for window-to-window jumps -->
+  <svg class="leaping-cat" id="leapingCat" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><radialGradient id="leapCatG" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffe1c2"/><stop offset="100%" stop-color="#d48955"/></radialGradient></defs>
+    <path d="M12 46 Q4 30 14 22" stroke="#d48955" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="39" rx="15" ry="10" fill="url(#leapCatG)" stroke="#fff3e6" stroke-width="1.4"/>
+    <circle cx="48" cy="29" r="9.5" fill="url(#leapCatG)" stroke="#fff3e6" stroke-width="1.4"/>
+    <path d="M42 23l2-9 6 6zm10 0l2-9-6 6z" fill="url(#leapCatG)"/>
+    <circle cx="51" cy="28" r="1.8" fill="#182138"/>
+  </svg>
+
+  <!-- Scuba diver diving into the Contact Me section -->
+  <svg class="scuba-diver" id="scubaDiver" viewBox="0 0 80 110" aria-hidden="true">
+    <defs>
+      <linearGradient id="tankGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#9ee0ff"/><stop offset="55%" stop-color="#eef6ff"/><stop offset="100%" stop-color="#5a769e"/>
+      </linearGradient>
+    </defs>
+    <rect x="18" y="34" width="14" height="36" rx="7" fill="url(#tankGrad)" stroke="#71c9ff" stroke-width="1.8"/>
+    <path d="M32 34h18l4 32H30z" fill="#1b3a66" stroke="#71c9ff" stroke-width="1.8"/>
+    <circle cx="42" cy="21" r="12" fill="#132c50" stroke="#e8f6ff" stroke-width="2.5"/>
+    <ellipse cx="46" cy="21" rx="7" ry="6" fill="#71c9ff" opacity="0.85"/>
+    <path d="M48 40l18 14M32 42l-10 16" stroke="#1b3a66" stroke-width="7" stroke-linecap="round"/>
+    <path d="M35 66l-5 24M47 66l6 24" stroke="#1b3a66" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M23 90h13l-3 12H20zM47 90h14l4 12H48z" fill="#ff79d8"/>
+  </svg>
+
+  <!-- Contact Me Section -->
+  <section id="contact" aria-label="Contact me">
+    <div class="contact-inner">
+      <p class="eyebrow">✦ CONTACT ME</p>
+      <h2>Let's build something <span>extraordinary.</span></h2>
+      <p class="lead">Open to software engineering, AI/ML, and technical enablement roles—or just a good conversation.</p>
+
+      <form class="contact-form" id="contactForm">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <textarea name="message" rows="4" placeholder="Tell me about your project or team..." required></textarea>
+        <button type="submit" class="contact-submit">Send Message</button>
+        <div class="contact-status" id="contactStatus" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const stars = document.getElementById("stars");
+    for (let i = 0; i < 180; i++) {
+      const star = document.createElement("div");
+      star.classList.add("star", ["small", "medium", "large"][Math.floor(Math.random() * 3)]);
+      if (Math.random() > 0.85) star.classList.add("sparkle");
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.animationDuration = (1.5 + Math.random() * 4) + "s";
+      star.style.animationDelay = (Math.random() * 5) + "s";
+      stars.appendChild(star);
+    }
+
+    const section = document.querySelector(".space-section");
+    const scene = document.querySelector(".scene");
+    const astronaut = document.getElementById("astronaut");
+    const shootingStar = document.getElementById("shootingStar");
+    const about = document.getElementById("about");
+    const beyondWord = document.getElementById("beyondWord");
+    const earth = document.querySelector(".earth");
+    const relayRocket = document.getElementById("relayRocket");
+    const rocketFlame = document.getElementById("rocketFlame");
+    const rocketLadder = document.getElementById("rocketLadder");
+    const skateRunner = document.getElementById("skateRunner");
+    const skateRail = document.getElementById("skating");
+    const poolDeck = document.getElementById("poolDeck");
+    const scubaDiver = document.getElementById("scubaDiver");
+    const poolRipple = document.getElementById("poolRipple");
+    const contactSection = document.getElementById("contact");
+
+    let ticking = false, wasDissolving = false;
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const smoothStep = (t) => t * t * (3 - 2 * t);
+    const quadBezier = (p0, p1, p2, t) => { const u = 1 - t; return u*u*p0 + 2*u*t*p1 + t*t*p2; };
+    const quadBezierTangent = (p0, p1, p2, t) => 2*(1-t)*(p1-p0) + 2*t*(p2-p1);
+
+    function spawnPixieGrain(x, y) {
+      const g = document.createElement("span");
+      g.className = "pixie-grain";
+      const s = 1.5 + Math.random() * 3;
+      g.style.width = s + "px"; g.style.height = s + "px";
+      g.style.background = Math.random() > 0.35 ? "#d8f3ff" : "#e5ccff";
+      g.style.left = (x + (Math.random() - 0.5) * 34) + "px";
+      g.style.top = (y + (Math.random() - 0.5) * 42) + "px";
+      g.style.setProperty("--dx", ((Math.random() - 0.25) * 90) + "px");
+      g.style.setProperty("--dy", (45 + Math.random() * 120) + "px");
+      g.style.setProperty("--dur", (0.5 + Math.random() * 0.6) + "s");
+      scene.appendChild(g);
+      g.addEventListener("animationend", () => g.remove(), { once: true });
+    }
+
+    function spawnFuelDust(x, y, tx, ty) {
+      const g = document.createElement("span");
+      g.className = "fuel-dust";
+      const s = 2 + Math.random() * 3;
+      g.style.width = s + "px"; g.style.height = s + "px";
+      g.style.left = (x + (Math.random() - 0.5) * 18) + "px";
+      g.style.top = (y + (Math.random() - 0.5) * 18) + "px";
+      g.style.background = Math.random() > 0.35 ? "#d8f3ff" : "#e5ccff";
+      g.style.setProperty("--tx", tx + "px"); g.style.setProperty("--ty", ty + "px");
+      document.body.appendChild(g);
+      g.addEventListener("animationend", () => g.remove(), { once: true });
+    }
+
+    function spawnBubble(x, y) {
+      const b = document.createElement("span");
+      b.className = "bubble";
+      const sz = 4 + Math.random() * 8;
+      b.style.width = sz + "px"; b.style.height = sz + "px";
+      b.style.left = (x + (Math.random() - 0.5) * 26) + "px";
+      b.style.top = (y + (Math.random() - 0.5) * 18) + "px";
+      document.body.appendChild(b);
+      b.addEventListener("animationend", () => b.remove(), { once: true });
+    }
+
+    function updateDive() {
+      if (!poolDeck || !scubaDiver || !contactSection) return;
+      const deckR = poolDeck.getBoundingClientRect();
+      const contactR = contactSection.getBoundingClientRect();
+
+      const startX = deckR.left + 92;
+      const startY = deckR.top + 38;
+      const endX = deckR.left + deckR.width * 0.62;
+      const endY = Math.min(window.innerHeight * 0.72, contactR.top + 170);
+
+      const t = clamp((window.innerHeight * 0.92 - deckR.top) / Math.max(1, window.innerHeight * 0.85), 0, 1);
+      const visible = deckR.top < window.innerHeight && contactR.bottom > 0 && t > 0.02;
+
+      const ctrlX = (startX + endX) * 0.55;
+      const ctrlY = Math.min(startY, endY) - 65;
+
+      const x = quadBezier(startX, ctrlX, endX, t);
+      const y = quadBezier(startY, ctrlY, endY, t);
+      const dx = quadBezierTangent(startX, ctrlX, endX, t);
+      const dy = quadBezierTangent(startY, ctrlY, endY, t);
+      const angle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+
+      scubaDiver.style.opacity = visible ? "1" : "0";
+      scubaDiver.style.left = x + "px"; scubaDiver.style.top = y + "px";
+      scubaDiver.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+
+      if (visible && t > 0.45 && Math.random() > 0.55) spawnBubble(x, y);
+      if (poolRipple) {
+        const splash = t > 0.42 ? Math.min(1, (t - 0.42) / 0.28) : 0;
+        poolRipple.style.opacity = String(splash * 0.92);
+        poolRipple.style.transform = `translate(-50%, -50%) scale(${0.6 + splash * 2.6})`;
+      }
+    }
+
+    function updateScene() {
+      const rect = section.getBoundingClientRect();
+      const maxScroll = Math.max(1, section.offsetHeight - window.innerHeight);
+      const progress = clamp(-rect.top / maxScroll, 0, 1);
+      const width = scene.clientWidth, height = scene.clientHeight;
+      const earthRect = earth.getBoundingClientRect(), sceneRect = scene.getBoundingClientRect(), aboutRect = about.getBoundingClientRect();
+
+      const radiusX = earthRect.width / 2, radiusY = earthRect.height / 2;
+      const centerX = earthRect.left - sceneRect.left + radiusX, centerY = earthRect.top - sceneRect.top + radiusY;
+
+      const walkProgress = smoothStep(progress);
+      const angle = -Math.PI / 2 + walkProgress * 1.48;
+      const x = centerX + radiusX * Math.cos(angle), surfaceY = centerY + radiusY * Math.sin(angle);
+      const rotation = (angle + Math.PI / 2) * (180 / Math.PI);
+
+      const planetRatio = (surfaceY - (earthRect.top - sceneRect.top)) / (radiusY * 2);
+      const isDissolving = planetRatio >= 0.60 || aboutRect.top <= height * 0.92;
+      if (isDissolving && !wasDissolving) { astronaut.classList.remove("dissolving"); void astronaut.offsetWidth; }
+      wasDissolving = isDissolving;
+
+      const fallRange = Math.max(1, height * 0.35);
+      const fallProgress = isDissolving ? clamp(Math.max((planetRatio - 0.60) / 0.25, (height * 0.92 - aboutRect.top) / fallRange), 0, 1) : 0;
+      const bounce = !isDissolving ? Math.abs(Math.sin(progress * 90)) * 3 : 0;
+      const finalX = x + smoothStep(fallProgress) * (width * 0.06);
+      const finalY = !isDissolving ? surfaceY + bounce : surfaceY + fallProgress * fallProgress * (height * 0.42);
+
+      astronaut.classList.toggle("walking", !isDissolving);
+      astronaut.classList.toggle("dissolving", isDissolving);
+      astronaut.style.left = finalX + "px"; astronaut.style.top = finalY + "px";
+      astronaut.style.transform = `translate(-50%, -100%) rotate(${rotation + (isDissolving ? fallProgress * 14 : 0)}deg)`;
+      astronaut.style.opacity = !isDissolving ? 1 : Math.max(0, 1 - fallProgress * 1.15);
+      if (isDissolving) for (let i = 0; i < 3; i++) spawnPixieGrain(finalX, finalY - 22);
+
+      const beyondRect = beyondWord.getBoundingClientRect();
+      const startX = sceneRect.left + finalX, startY = sceneRect.top + finalY - 18;
+      const endX = Math.max(48, beyondRect.left - 36), endY = beyondRect.top + beyondRect.height * 0.52;
+      const ctrlX = Math.max(startX + 60, endX + 120), ctrlY = (startY + endY) * 0.5 - 75;
+
+      const rocketT = clamp(fallProgress, 0, 1), hasLanded = rocketT >= 0.98;
+      const rx = hasLanded ? endX : quadBezier(startX, ctrlX, endX, rocketT);
+      const ry = hasLanded ? endY : quadBezier(startY, ctrlY, endY, rocketT);
+      const dx = quadBezierTangent(startX, ctrlX, endX, rocketT), dy = quadBezierTangent(startY, ctrlY, endY, rocketT);
+      const angleDeg = hasLanded ? 0 : (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+
+      const aboutScrollT = clamp((window.innerHeight * 0.65 - aboutRect.top) / Math.max(1, aboutRect.height * 0.72), 0, 1);
+      const rocketScale = hasLanded ? 1 + aboutScrollT * 0.75 : 1;
+
+      const showRocket = isDissolving && rocketT > 0.04;
+      relayRocket.style.opacity = showRocket && endY > -120 && endY < window.innerHeight + 120 ? "1" : "0";
+      relayRocket.style.left = rx + "px"; relayRocket.style.top = ry + "px";
+      relayRocket.style.transform = `translate(-50%, -50%) rotate(${angleDeg}deg) scale(${rocketScale})`;
+      rocketFlame.style.opacity = hasLanded ? "0" : "0.9";
+      beyondWord.classList.toggle("about-landed", isDissolving && hasLanded);
+
+      const ladderDrop = clamp((aboutScrollT - 0.12) / 0.88, 0, 1);
+      const ladderHeight = ladderDrop * Math.min(340, aboutRect.bottom - (ry + 24 * rocketScale));
+      if (hasLanded && ladderHeight > 12 && aboutRect.bottom > ry) {
+        rocketLadder.style.opacity = String(Math.max(0, 1 - ladderDrop * 0.92));
+        rocketLadder.style.left = rx + "px";
+        rocketLadder.style.top = (ry + 24 * rocketScale) + "px";
+        rocketLadder.style.height = ladderHeight + "px";
+      } else {
+        rocketLadder.style.opacity = "0"; rocketLadder.style.height = "0px";
+      }
+
+      if (showRocket && !hasLanded) {
+        spawnFuelDust(startX, startY, (rx - startX) * 0.25, (ry - startY) * 0.25);
+        spawnFuelDust(rx - dx * 0.04, ry - dy * 0.04, -dx * 0.12, -dy * 0.12);
+      }
+
+      const railRect = skateRail.getBoundingClientRect();
+      const railProgress = clamp((window.innerHeight - railRect.top) / (window.innerHeight + railRect.height), 0, 1);
+      skateRunner.style.transform = `translate3d(${(railRect.width + 120) * railProgress - 100}px, 0, 0)`;
+
+      const starProgress = clamp((progress - 0.12) / 0.48, 0, 1);
+      shootingStar.style.opacity = starProgress > 0 && starProgress < 1 ? 1 : 0;
+      shootingStar.style.left = (90 - starProgress * 110) + "%";
+      shootingStar.style.top = (12 + starProgress * 30) + "%";
+
+      updateDive();
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(updateScene); ticking = true; } }, { passive: true });
+    window.addEventListener("resize", updateScene);
+    updateScene();
+
+    // Cat leaps between windows when hovering
+    const windows = Array.from(document.querySelectorAll(".window-unit"));
+    const catAnchor = document.getElementById("catAnchor");
+    const leapingCat = document.getElementById("leapingCat");
+    let catWinIdx = 1, leaping = false;
+
+    function leapCatToWindow(targetWin) {
+      if (!targetWin || !leapingCat || leaping) return;
+      const targetIdx = Number(targetWin.dataset.win);
+      if (targetIdx === catWinIdx) return;
+
+      const fromEl = catAnchor || windows[catWinIdx];
+      const fromR = fromEl.getBoundingClientRect();
+      const toPane = targetWin.querySelector(".window-pane") || targetWin;
+      const toR = toPane.getBoundingClientRect();
+
+      const startX = fromR.left + fromR.width * 0.5;
+      const startY = fromR.top + fromR.height * 0.6;
+      const endX = toR.left + toR.width * 0.5;
+      const endY = toR.bottom - 38;
+
+      if (catAnchor) catAnchor.style.opacity = "0";
+      leaping = true;
+      leapingCat.style.opacity = "1";
+
+      const duration = 560;
+      const t0 = performance.now();
+      const ctrlX = (startX + endX) * 0.5;
+      const ctrlY = Math.min(startY, endY) - 95;
+
+      function step(now) {
+        const t = Math.min(1, (now - t0) / duration);
+        const x = quadBezier(startX, ctrlX, endX, t);
+        const y = quadBezier(startY, ctrlY, endY, t);
+        const dx = quadBezierTangent(startX, ctrlX, endX, t);
+        const dy = quadBezierTangent(startY, ctrlY, endY, t);
+        const rot = (Math.atan2(dy, dx) * 180) / Math.PI;
+        const flip = endX < startX ? -1 : 1;
+
+        leapingCat.style.left = x + "px";
+        leapingCat.style.top = y + "px";
+        leapingCat.style.transform = `translate(-50%, -50%) scaleX(${flip}) rotate(${flip < 0 ? -rot : rot}deg)`;
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          leapingCat.style.opacity = "0";
+          if (catAnchor) {
+            toPane.appendChild(catAnchor);
+            catAnchor.classList.remove("window-prop");
+            catAnchor.style.position = "absolute";
+            catAnchor.style.bottom = "8px";
+            catAnchor.style.left = "50%";
+            catAnchor.style.transform = "translateX(-50%)";
+            catAnchor.style.zIndex = "2";
+            catAnchor.style.pointerEvents = "none";
+            catAnchor.style.opacity = "1";
+          }
+          catWinIdx = targetIdx;
+          leaping = false;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    windows.forEach((win) => {
+      win.addEventListener("pointerenter", () => leapCatToWindow(win));
+    });
+
+    // Turtle slowly walks away from hover on its window
+    const turtleWin = document.querySelector('.window-unit[data-win="2"]');
+    const turtleProp = document.getElementById("turtleProp");
+    if (turtleWin && turtleProp) {
+      let turtleDir = 1;
+      turtleWin.addEventListener("pointermove", (e) => {
+        const r = turtleWin.getBoundingClientRect();
+        const relX = (e.clientX - r.left) / r.width;
+        turtleDir = relX < 0.5 ? 1 : -1;
+        const shift = turtleDir * 44;
+        turtleProp.style.transform = `translateX(calc(-50% + ${shift}px)) scaleX(${turtleDir})`;
+      });
+    }
+
+    // Marquee
+    document.querySelectorAll(".marquee .track").forEach((track) => {
+      if (!track.dataset.initialized) { track.innerHTML += track.innerHTML; track.dataset.initialized = "true"; }
+      const dir = Number(track.dataset.dir) || -1;
+      let pos = dir > 0 ? -track.scrollWidth / 2 : 0;
+      (function animate() {
+        pos += 0.5 * dir;
+        const half = track.scrollWidth / 2;
+        if (dir < 0 && Math.abs(pos) >= half) pos = 0;
+        if (dir > 0 && pos >= 0) pos = -half;
+        track.style.transform = `translate3d(${pos}px, 0, 0)`;
+        requestAnimationFrame(animate);
+      })();
+    });
+
+    // Contact form feedback
+    document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = document.getElementById("contactStatus");
+      if (status) status.textContent = "Message noted — thank you for reaching out!";
+      e.currentTarget.reset();
+    });
+  </script>
 </body>
 </html>
