@@ -1,0 +1,1002 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+          }
+        }
+        </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divya | Beyond the Ordinary</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --space: #050816;
+  --blue: #71c9ff;
+  --purple: #a58aff;
+  --white: #f4f5ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--space);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.space-section {
+  height: 125vh;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 75%, #182957 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 20%, #21153e 0%, transparent 45%),
+    #050816;
+}
+
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Navigation */
+
+nav {
+  position: absolute;
+  z-index: 20;
+  top: 30px;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font: 700 25px 'Space Grotesk';
+  letter-spacing: -2px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+nav a {
+  color: #dce5ff;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Stars */
+
+
+/* Twinkling starfield */
+
+.stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+
+  box-shadow:
+    0 0 4px rgba(255,255,255,.9),
+    0 0 10px rgba(113,201,255,.7);
+
+  opacity: .5;
+
+  animation: twinkle 2.5s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+/* Different star sizes */
+
+.star.small {
+  width: 1px;
+  height: 1px;
+}
+
+.star.medium {
+  width: 2px;
+  height: 2px;
+}
+
+.star.large {
+  width: 3px;
+  height: 3px;
+  box-shadow:
+    0 0 6px white,
+    0 0 15px #71c9ff,
+    0 0 25px #71c9ff;
+}
+
+/* Twinkling animation */
+
+@keyframes twinkle {
+  0% {
+    opacity: .2;
+    transform: scale(.7);
+  }
+
+  50% {
+    opacity: .65;
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* Occasional bright sparkling stars */
+
+.star.sparkle {
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: .2;
+    transform: scale(.7);
+    filter: brightness(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(2);
+    filter: brightness(2);
+  }
+}
+
+/* Intro */
+
+.intro {
+  position: absolute;
+  top: 21%;
+  left: 10%;
+  z-index: 5;
+  max-width: 600px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font: 600 clamp(45px, 7vw, 90px) 'Space Grotesk';
+  line-height: 1.02;
+  letter-spacing: -5px;
+}
+
+h1 span {
+  color: var(--blue);
+}
+
+.description {
+  color: #aebbd9;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 410px;
+  margin-top: 25px;
+}
+
+.roles {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.roles span {
+  padding: 9px 14px;
+  border: 1px solid #455478;
+  border-radius: 30px;
+  font-size: 11px;
+  color: #d7e5ff;
+  background: #101b3544;
+}
+
+.scroll-hint {
+  margin-top: 40px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #93b9e8;
+}
+
+
+/* Soft 3D illustrated Earth */
+.earth-container {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+
+  left: 50%;
+  top: 65%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+#earthCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media(max-width: 700px) {
+  .earth-container {
+    width: 650px;
+    height: 650px;
+    top: 78%;
+  }
+}
+
+.earth {
+  position: absolute;
+  width: 115vw;
+  height: 90vw;
+  min-height: 500px;
+  left: 50%;
+  top: 68%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 0 0;
+  overflow: hidden;
+  z-index: 2;
+
+  /* Deep ocean with soft 3D lighting */
+  background:
+    radial-gradient(
+      ellipse at 48% 12%,
+      rgba(130, 220, 255, .85) 0%,
+      rgba(48, 140, 220, .45) 18%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 25% 35%,
+      #287bb8 0%,
+      #14518b 45%,
+      #092747 100%
+    );
+
+  box-shadow:
+    0 -5px 20px rgba(130, 220, 255, .8),
+    0 -15px 65px rgba(60, 160, 255, .55),
+    inset 0 18px 35px rgba(255,255,255,.18),
+    inset 0 -70px 100px rgba(0,5,25,.65);
+}
+
+/* Soft atmospheric rim */
+.earth::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 35px;
+  border-top: 4px solid rgba(170, 230, 255, .9);
+  border-radius: 50%;
+  filter: blur(5px);
+  box-shadow: 0 -5px 25px #71c9ff;
+  z-index: 5;
+}
+
+/* Rounded highlights and soft shadow */
+.earth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 0 0;
+  background:
+    radial-gradient(
+      ellipse at 35% 12%,
+      rgba(255,255,255,.22),
+      transparent 35%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 25%,
+      rgba(2,10,35,.15) 55%,
+      #050816 100%
+    );
+  pointer-events: none;
+  z-index: 4;
+}
+
+
+/* Illustrated Earth details */
+
+.earth-land {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  opacity: .95;
+  pointer-events: none;
+}
+
+/* India label */
+
+.india-label {
+  position: absolute;
+  z-index: 6;
+  top: 37%;
+  left: 62%;
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-shadow:
+    0 0 8px #ff9933,
+    0 0 18px #ffffff,
+    0 0 25px #138808;
+}
+
+.india-label span {
+  color: #ff9933;
+  animation: indiaPulse 2s infinite alternate;
+}
+
+@keyframes indiaPulse {
+  from {
+    opacity: .5;
+    text-shadow: 0 0 5px #ff9933;
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 18px #ff9933;
+  }
+}
+
+/* Earth content */
+
+.earth-content {
+  position: absolute;
+  z-index: 3;
+  top: 35%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 100%;
+}
+
+.earth-content h2 {
+  font: 500 clamp(25px, 4vw, 48px) 'Space Grotesk';
+  letter-spacing: -2px;
+}
+
+.earth-content p {
+  color: #b4d5f8;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* Slow-moving atmospheric cloud layer */
+
+.earth {
+  isolation: isolate;
+}
+
+.earth-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 25%,
+      rgba(255,255,255,.22),
+      transparent 12%
+    ),
+    radial-gradient(
+      ellipse at 65% 35%,
+      rgba(255,255,255,.18),
+      transparent 15%
+    ),
+    radial-gradient(
+      ellipse at 85% 55%,
+      rgba(255,255,255,.16),
+      transparent 12%
+    );
+
+  filter: blur(13px);
+  animation: cloudDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDrift {
+  from {
+    transform: translateX(-12px);
+  }
+
+  to {
+    transform: translateX(15px);
+  }
+}
+
+/* Astronaut */
+
+.astronaut {
+  position: absolute;
+  z-index: 10;
+  width: 48px;
+  height: 58px;
+
+  left: 50%;
+  top: 34%;
+
+  transform: translate(-50%, -100%);
+  transform-origin: 50% 100%;
+
+  filter:
+    drop-shadow(0 0 8px #9edbff)
+    drop-shadow(0 0 15px #71c9ff66);
+
+  pointer-events: none;
+  will-change: left, top, transform, opacity, filter;
+}
+
+@media(max-width:700px) {
+  .astronaut {
+    width: 40px;
+    height: 48px;
+  }
+}
+
+/* Shooting star */
+
+.shooting-star {
+  position: absolute;
+  z-index: 8;
+  width: 170px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #fff, #82d5ff);
+  box-shadow: 0 0 15px #80cfff;
+  border-radius: 50%;
+  opacity: 0;
+  top: 20%;
+  left: 80%;
+  transform: rotate(-35deg);
+  pointer-events: none;
+}
+
+/* Floating microphone */
+/*
+.mic {
+  position: absolute;
+  z-index: 7;
+  right: 13%;
+  top: 29%;
+  font-size: 65px;
+  filter: drop-shadow(0 0 20px #a58aff);
+  animation: float 4s ease-in-out infinite;
+}
+*/
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-20px) rotate(8deg); }
+}
+
+@media(max-width: 700px) {
+  nav a { margin-left: 9px; font-size: 9px; }
+  .intro { left: 7%; top: 23%; right: 7%; }
+  h1 { letter-spacing: -2px; }
+  .description { font-size: 13px; }
+  /*.mic { top: 54%; right: 8%; font-size: 42px; }*/
+  .earth { width: 180vw; height: 140vw; top: 77%; }
+  .earth-content { top: 30%; }
+  .astronaut { width: 55px; }
+}
+
+/* Astronaut walking animation */
+
+#leftLeg {
+  transform-box: view-box;
+  transform-origin: 45px 84px;
+}
+
+#rightLeg {
+  transform-box: view-box;
+  transform-origin: 60px 84px;
+}
+
+#arms {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+}
+
+.astronaut.walking #leftLeg {
+  animation: leftWalk .45s ease-in-out infinite alternate;
+}
+
+.astronaut.walking #rightLeg {
+  animation: rightWalk .45s ease-in-out infinite alternate;
+}
+
+.astronaut.walking #arms {
+  animation: armSwing .45s ease-in-out infinite alternate;
+}
+
+@keyframes leftWalk {
+  from { transform: rotate(16deg); }
+  to { transform: rotate(-16deg); }
+}
+
+@keyframes rightWalk {
+  from { transform: rotate(-16deg); }
+  to { transform: rotate(16deg); }
+}
+
+@keyframes armSwing {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+/* Floating motion */
+
+.astronaut.flying {
+  animation: spaceFloat 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes spaceFloat {
+  from { margin-top: -5px; }
+  to { margin-top: 7px; }
+}
+
+/* Seated pose */
+
+.astronaut.sitting #leftLeg {
+  transform: rotate(-65deg);
+}
+
+.astronaut.sitting #rightLeg {
+  transform: rotate(65deg);
+}
+
+.astronaut.sitting #arms {
+  transform: rotate(25deg);
+}
+/* Pixel dissolve effect */
+
+.astronaut {
+  image-rendering: pixelated;
+}
+
+.astronaut.dissolving {
+  animation: pixelDisappear 0.9s steps(8, end) forwards;
+  filter:
+    drop-shadow(0 0 10px #71c9ff)
+    brightness(1.8);
+}
+
+@keyframes pixelDisappear {
+  0% {
+    opacity: 1;
+    filter: brightness(1);
+    clip-path: inset(0 0 0 0);
+  }
+
+  35% {
+    opacity: 1;
+    filter: brightness(1.8);
+    clip-path: inset(5% 5% 10% 5%);
+  }
+
+  70% {
+    opacity: .5;
+    clip-path: inset(20% 15% 30% 20%);
+  }
+
+  100% {
+    opacity: 0;
+    clip-path: inset(50% 50% 50% 50%);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="space-section" id="home">
+  <div class="scene">
+
+    <nav>
+      <div class="logo">DHK<span>.</span></div>
+      <div>
+      </div>
+    </nav>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="intro">
+      <div class="eyebrow">✦ WELCOME TO MY UNIVERSE</div>
+
+      <h1>
+        Hello, World!<br>
+        I'm <span>Divya.</span>
+      </h1>
+
+      <p class="description">
+        I build technology, explore artificial intelligence
+        and bring people together through the power of
+        communication.
+      </p>
+
+      <div class="roles">
+        <span>⌘ Software Engineer</span>
+        <span>✧ AI Innovator</span>
+        <span>🎙 Host & Emcee</span>
+      </div>
+      <!--
+      <div class="scroll-hint">
+        SCROLL TO EXPLORE MY ALTERNATE UNIVERSE ↓
+      </div>
+      -->
+    </div>
+
+    <!--<div class="mic">🎙️</div>-->
+
+    <div class="shooting-star" id="shootingStar"></div>
+
+<div class="earth-container">
+    <canvas id="earthCanvas"></canvas>
+</div>
+
+<div class="earth">
+
+    <div class="earth-surface"></div>
+  
+    <div class="earth-land"></div>
+  
+    <div class="earth-cloud-layer">
+      <span class="cloud cloud-one"></span>
+      <span class="cloud cloud-two"></span>
+      <span class="cloud cloud-three"></span>
+      <span class="cloud cloud-four"></span>
+    </div>
+  
+    <div class="earth-atmosphere"></div>
+  
+    <div class="earth-content">
+      <h2>One universe. Infinite possibilities.</h2>
+      <p>Curiosity is my compass. Creation is my journey.</p>
+    </div>
+  
+  </div>
+  
+
+    <!-- Astronaut follows a curved path -->
+    <svg class="astronaut" id="astronaut"
+         viewBox="0 0 100 120"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <!-- Backpack -->
+      <rect id="backpack" x="16" y="40" width="18" height="35"
+            rx="7" fill="#a9b8d3" stroke="#eaf5ff" stroke-width="2"/>
+
+      <!-- Body -->
+      <rect x="31" y="39" width="40" height="47"
+            rx="15" fill="#e8edf6" stroke="#a9d9ff" stroke-width="2"/>
+
+      <!-- Helmet -->
+      <circle cx="51" cy="27" r="25"
+              fill="#dce8f7" stroke="#fff" stroke-width="3"/>
+
+      <ellipse cx="51" cy="27" rx="17" ry="16"
+               fill="#132c50" stroke="#78caff" stroke-width="3"/>
+
+      <path d="M39 19 Q49 10 61 20"
+            stroke="#b5eaff" stroke-width="3"
+            fill="none" opacity=".8"/>
+
+      <!-- Arms -->
+      <g id="arms">
+        <path d="M31 48 L17 69 L25 76"
+              stroke="#e8edf6" stroke-width="12"
+              fill="none" stroke-linecap="round"/>
+      
+        <path d="M69 48 L83 66 L77 73"
+              stroke="#e8edf6" stroke-width="12"
+              fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- Legs -->
+      <g id="leftLeg">
+        <path d="M42 84 L36 105"
+              stroke="#e8edf6" stroke-width="13"
+              stroke-linecap="round"/>
+        <ellipse cx="32" cy="108" rx="13" ry="7"
+                 fill="#8ba6ca"/>
+      </g>
+      
+      <g id="rightLeg">
+        <path d="M61 84 L69 103"
+              stroke="#e8edf6" stroke-width="13"
+              stroke-linecap="round"/>
+        <ellipse cx="73" cy="106" rx="13" ry="7"
+                 fill="#8ba6ca"/>
+      </g>
+
+      <!-- Boots -->
+      <ellipse cx="32" cy="108" rx="13" ry="7"
+               fill="#8ba6ca"/>
+      <ellipse cx="73" cy="106" rx="13" ry="7"
+               fill="#8ba6ca"/>
+
+      <!-- Suit details -->
+      <circle cx="52" cy="56" r="7" fill="#71c9ff"/>
+      <rect x="42" y="70" width="20" height="7"
+            rx="3" fill="#8297b8"/>
+
+    </svg>
+
+  </div>
+</section>
+
+<section id="about" style="
+  min-height:100vh;
+  padding:120px 10%;
+  background:#050816;
+  position:relative;
+">
+  <p style="color:#71c9ff;letter-spacing:4px;font-size:11px">
+    THE JOURNEY CONTINUES
+  </p>
+  <h2 style="font:600 clamp(35px,6vw,70px) 'Space Grotesk';
+             margin-top:20px">
+    Beyond the <span style="color:#71c9ff">horizon.</span>
+  </h2>
+  <p style="color:#aebbd9;max-width:550px;line-height:2;margin-top:25px">
+    Every experience, every idea and every challenge
+    has been another step in my journey.
+    There's much more to explore.
+  </p>
+</section>
+
+<script>
+
+// Generate stars
+
+// Generate magical twinkling stars
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 180; i++) {
+
+  const star = document.createElement("div");
+
+  star.classList.add("star");
+
+  // Random star sizes
+  const sizes = ["small", "medium", "large"];
+  const randomSize = sizes[
+    Math.floor(Math.random() * sizes.length)
+  ];
+
+  star.classList.add(randomSize);
+
+  // Some stars sparkle more brightly
+  if (Math.random() > 0.85) {
+    star.classList.add("sparkle");
+  }
+
+  // Random positioning
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+
+  // Random animation timing
+  star.style.animationDuration =
+    (1.5 + Math.random() * 4) + "s";
+
+  star.style.animationDelay =
+    (Math.random() * 5) + "s";
+
+  stars.appendChild(star);
+}
+
+
+// Scroll-driven astronaut animation
+
+const section = document.querySelector(".space-section");
+const scene = document.querySelector(".scene");
+const astronaut = document.getElementById("astronaut");
+const shootingStar = document.getElementById("shootingStar");
+const about = document.getElementById("about");
+
+let ticking = false;
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function smoothStep(value) {
+  return value * value * (3 - 2 * value);
+}
+
+
+function updateScene() {
+
+const rect = section.getBoundingClientRect();
+
+const maxScroll = Math.max(
+  1,
+  section.offsetHeight - window.innerHeight
+);
+
+const progress = clamp(
+  -rect.top / maxScroll,
+  0,
+  1
+);
+
+const width = scene.clientWidth;
+const height = scene.clientHeight;
+
+const earth = document.querySelector(".earth");
+const earthRect = earth.getBoundingClientRect();
+const sceneRect = scene.getBoundingClientRect();
+
+// Actual hemisphere dimensions
+const radiusX = earthRect.width / 2;
+const radiusY = earthRect.height / 2;
+
+const centerX =
+  earthRect.left - sceneRect.left + radiusX;
+
+const earthTop =
+  earthRect.top - sceneRect.top;
+
+// PHASE 1: WALK ALONG THE EARTH
+
+const walkProgress = smoothStep(
+  clamp(progress / 0.68, 0, 1)
+);
+
+// Walk from top to lower-right curved boundary
+const theta = walkProgress * 1.15;
+
+const x = centerX + radiusX * Math.sin(theta);
+
+const surfaceY =
+  earthTop + radiusY * (1 - Math.cos(theta));
+
+// Tangent rotation of the curved surface
+const rotation =
+  Math.atan2(
+    radiusY * Math.sin(theta),
+    radiusX * Math.cos(theta)
+  ) * (180 / Math.PI);
+
+// Subtle walking bounce
+const bounce =
+  progress < 0.68
+    ? Math.abs(Math.sin(progress * 90)) * 3
+    : 0;
+
+// PHASE 2: FLY AWAY
+const flyProgress = smoothStep(
+  clamp((progress - 0.68) / 0.32, 0, 1)
+);
+
+const flyX = width * 0.88;
+const flyY = height * 1.08;
+
+const startY = surfaceY;
+
+const finalX =
+  x + (flyX - x) * flyProgress;
+
+const finalY =
+  startY + (flyY - startY) * flyProgress;
+
+// Animation states
+astronaut.classList.remove(
+  "walking",
+  "flying",
+  "sitting"
+);
+
+if (progress < 0.68) {
+  astronaut.classList.add("walking");
+} else if (progress < 0.88) {
+  astronaut.classList.add("flying");
+} else {
+  astronaut.classList.add("sitting");
+}
+
+// Position astronaut.
+// Its bottom-center is anchored to the Earth surface.
+const astronautHeight = astronaut.offsetHeight;
+
+astronaut.style.left = finalX + "px";
+
+astronaut.style.top =
+  progress < 0.68
+    ? surfaceY + bounce + "px"
+    : finalY + astronautHeight / 2 + "px";
+
+astronaut.style.transform =
+  progress < 0.68
+    ? `translate(-50%, -100%) rotate(${rotation}deg)`
+    : `translate(-50%, -50%) rotate(${rotation + flyProgress * 25}deg)`;
+
+// Fade out near the end
+astronaut.style.opacity =
+  1 - smoothStep(
+    clamp((progress - 0.94) / 0.06, 0, 1)
+  );
+
+// Shooting star
+const starProgress = clamp(
+  (progress - 0.12) / 0.48,
+  0,
+  1
+);
+
+shootingStar.style.opacity =
+  starProgress > 0 && starProgress < 1 ? 1 : 0;
+
+shootingStar.style.left =
+  (90 - starProgress * 110) + "%";
+
+shootingStar.style.top =
+  (12 + starProgress * 30) + "%";
+
+ticking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!ticking) {
+    requestAnimationFrame(updateScene);
+    ticking = true;
+  }
+});
+
+window.addEventListener("resize", updateScene);
+
+updateScene();
+
+
+
+
+</script>
+
+</body>
+</html>
