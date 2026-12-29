@@ -12,28 +12,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DHK</title>
-
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
     :root {
       --space: #050816;
       --blue: #71c9ff;
       --purple: #a58aff;
       --pink: #ff79d8;
       --white: #f4f5ff;
-    }
 
+      /* Toned-down architectural stone & muted resort palette */
+      --stone-light: #ebe4d8;
+      --stone-mid: #d8cebe;
+      --stone-warm: #c9baa6;
+      --stone-shadow: #8c7f70;
+      --iron: #2d333d;
+      --pool-top: #79b6c2;
+      --pool-deep: #1e4f66;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
       background: var(--space);
       color: var(--white);
       font-family: 'DM Sans', sans-serif;
       overflow-x: clip;
     }
-
     .space-section {
       height: 220vh;
       position: relative;
@@ -42,7 +46,6 @@
         radial-gradient(ellipse at 15% 20%, #21153e 0%, transparent 45%),
         #050816;
     }
-
     .space-section::after {
       content: "";
       position: absolute;
@@ -52,16 +55,13 @@
       pointer-events: none;
       z-index: 15;
     }
-
     .scene { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-
     nav {
       position: absolute; z-index: 20; top: 30px; left: 6%; right: 6%;
       display: flex; justify-content: space-between; align-items: center;
     }
     .logo { font: 700 25px 'Space Grotesk'; letter-spacing: -2px; }
     .logo span { color: var(--blue); }
-
     .stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
     .star {
       position: absolute; width: 2px; height: 2px; border-radius: 50%;
@@ -74,13 +74,11 @@
     @keyframes twinkle { 0% { opacity: .2; transform: scale(.7); } 50% { opacity: .65; transform: scale(1.2); } 100% { opacity: 1; transform: scale(1.5); } }
     .star.sparkle { animation: sparkle 3s ease-in-out infinite; }
     @keyframes sparkle { 0%,100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(2); filter: brightness(2); } }
-
     .intro { position: absolute; top: 16%; left: 10%; z-index: 5; max-width: 600px; }
     .eyebrow { color: var(--blue); letter-spacing: 4px; font-size: 11px; margin-bottom: 16px; }
     h1 { font: 600 clamp(42px, 6.5vw, 84px) 'Space Grotesk'; line-height: 1.02; letter-spacing: -4px; }
     h1 span { color: var(--blue); }
     .scroll-hint { margin-top: 24px; font-size: clamp(14px, 2vw, 20px); letter-spacing: 2px; color: #93b9e8; }
-
     .earth-container, .earth {
       position: absolute;
       width: min(84vw, 84vh); height: min(84vw, 84vh);
@@ -90,15 +88,13 @@
     }
     .earth-container { z-index: 2; }
     #earthCanvas { width: 100%; height: 100%; display: block; }
-
     .earth { border-radius: 50%; isolation: isolate; overflow: visible; z-index: 4; }
     .earth::before {
       content: ""; position: absolute; inset: -14px; border-radius: 50%;
-      background: radial-gradient(circle at 50% 48%, transparent 34%, rgba(195,244,255,.92) 60%, rgba(113,201,255,.52) 34%, rgba(71,169,255,.14) 20%, transparent 14%);
+      background: radial-gradient(circle at 50% 48%, transparent 56%, rgba(195,244,255,.92) 60%, rgba(113,201,255,.52) 65%, rgba(71,169,255,.14) 71%, transparent 78%);
       filter: blur(20px); pointer-events: none; z-index: 1;
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.3) 64%, transparent 78%);
       mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.3) 64%, transparent 78%);
-      filter: blur(20px);
     }
     .earth-clouds {
       position: absolute; inset: 0; border-radius: 50%; overflow: hidden; z-index: 2; pointer-events: none;
@@ -110,7 +106,6 @@
       box-shadow: 0 0 18px rgba(175,236,255,.75), inset 0 14px 30px rgba(215,245,255,.32), inset -28px -28px 60px rgba(5,8,22,.88);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.35) 62%, transparent 76%);
       mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.35) 62%, transparent 76%);
-      filter: blur(20px);
     }
     .earth-content { position: absolute; z-index: 3; top: 34%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 85%; }
     .earth-content h2 { font: 500 clamp(22px, 3.4vw, 44px) 'Space Grotesk'; letter-spacing: -1.5px; }
@@ -125,7 +120,6 @@
       mask-image: linear-gradient(to bottom, transparent 0%, #000 140px);
     }
     .about-landed { text-shadow: 0 0 24px rgba(113,201,255,0.75), 0 0 42px rgba(165,138,255,0.45); }
-
     .education-stack { margin-top: 44px; max-width: 780px; display: flex; flex-direction: column; position: relative; z-index: 2; }
     .edu-entry { position: relative; padding: 22px 0; border-bottom: 1px solid rgba(113,201,255,.16); cursor: default; transition: transform .25s ease; }
     .edu-entry:last-child { border-bottom: none; }
@@ -138,7 +132,7 @@
       transition: max-height .4s ease, opacity .35s ease, margin-top .35s ease;
       font-size: 13.5px; line-height: 1.65; color: #d6e7ff;
     }
-    .edu-entry:hover .edu-details { max-height: 220px; opacity: 1; margin-top: 12px; }
+    .edu-entry:hover .edu-details { max-height: 240px; opacity: 1; margin-top: 12px; }
     .edu-details strong { color: var(--blue); font-weight: 600; }
 
     /* Rocket ladder */
@@ -181,7 +175,6 @@
       0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
       100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx, 24px), var(--dy, 95px)) scale(0.15); }
     }
-
     #relayRocket {
       position: fixed; width: 34px; height: 52px; left: 0; top: 0; z-index: 26; pointer-events: none;
       opacity: 0; transform-origin: 50% 50%;
@@ -190,7 +183,6 @@
     }
     #rocketFlame { transform-origin: 40px 82px; animation: flameFlicker 0.14s ease-in-out infinite alternate; }
     @keyframes flameFlicker { from { transform: scaleY(0.86); opacity: 0.78; } to { transform: scaleY(1.18); opacity: 1; } }
-
     .fuel-dust {
       position: fixed; border-radius: 2px; pointer-events: none; z-index: 25;
       background: #d8f3ff; box-shadow: 0 0 8px #71c9ff, 0 0 14px #c7a6ff;
@@ -200,14 +192,12 @@
       0% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
       100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--tx, -18px), var(--ty, 28px)) scale(0.2); }
     }
-
     .shooting-star {
       position: absolute; z-index: 8; width: 170px; height: 3px;
       background: linear-gradient(90deg, transparent, #fff, #82d5ff);
       box-shadow: 0 0 15px #80cfff; border-radius: 50%; opacity: 0;
       top: 20%; left: 80%; transform: rotate(-35deg); pointer-events: none;
     }
-
     #leftLeg { transform-box: view-box; transform-origin: 45px 84px; }
     #rightLeg { transform-box: view-box; transform-origin: 60px 84px; }
     #arms { transform-box: view-box; transform-origin: 50px 50px; }
@@ -230,7 +220,6 @@
     }
     .skate-wheel { transform-box: fill-box; transform-origin: center; animation: wheelSpin 0.6s linear infinite; }
     @keyframes wheelSpin { to { transform: rotate(360deg); } }
-
     .marquee {
       position: relative; width: 100%; min-height: 205px; overflow: hidden;
       display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 20px 0 8px;
@@ -242,207 +231,458 @@
     .marquee .track span { display: inline-block; flex-shrink: 0; color: #aebbd9; font-size: clamp(17px, 2vw, 25px); font-weight: 500; }
     .marquee .track span.glow-keyword { color: var(--blue); text-shadow: 0 0 10px rgba(113,201,255,.65), 0 0 22px rgba(113,201,255,.35); }
 
-    /* 3D Stylistic Apartment Tower (matching rocket & skate shading) */
+    /* ============================================================
+       ARCHITECTURAL LIMESTONE RESIDENCE + 3D CLOUDS + 12 WINDOWS
+       ============================================================ */
     #projects {
-      padding: 88px 6% 120px; position: relative;
-      background: radial-gradient(ellipse at 50% 0%, rgba(113,201,255,.14), transparent 60%), #050816;
-    }
-    .projects-header { max-width: 680px; margin: 0 auto 48px; text-align: center; }
-    .projects-header h2 { font: 600 clamp(32px, 5vw, 62px) 'Space Grotesk'; letter-spacing: -2px; }
-    .projects-header h2 span { color: var(--blue); }
-    .projects-header .sub { color: #aebbd9; margin-top: 12px; font-size: 15px; line-height: 1.7; }
-
-    .apartment-tower {
+      padding: 156px 4% 164px;
       position: relative;
-      max-width: 1120px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(235, 228, 216, 0.08), transparent 60%),
+        linear-gradient(180deg, #050816 0%, #0b1020 45%, #090e1c 100%);
+      overflow-x: clip;
+    }
+    .projects-header { max-width: 760px; margin: 0 auto 44px; text-align: center; position: relative; z-index: 6; }
+    .projects-header h2 { font: 600 clamp(34px, 5vw, 64px) 'Space Grotesk'; letter-spacing: -2px; }
+    .projects-header h2 span { color: var(--stone-mid); }
+    .projects-header .sub { color: #b7c2d6; margin-top: 12px; font-size: 15px; line-height: 1.7; }
+
+    /* More realistic volumetric 3D clouds */
+    .cloud-sky-3d {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: 154px;
+      margin-bottom: -20px;
+      z-index: 3;
+      pointer-events: none;
+      perspective: 1100px;
+      overflow: visible;
+    }
+    .cloud-3d-cluster {
+      position: absolute;
+      top: 16px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.34));
+    }
+    .cloud-puff {
+      position: absolute;
+      border-radius: 50%;
+      box-shadow:
+        inset 0 12px 18px rgba(255, 253, 249, 0.85),
+        inset 0 -16px 22px rgba(72, 85, 108, 0.48),
+        inset 12px 0 16px rgba(236, 224, 214, 0.35);
+    }
+    .cloud-base-shadow {
+      position: absolute;
+      left: 16px; right: 16px; bottom: -6px; height: 22px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(26, 33, 46, 0.55), transparent 72%);
+      filter: blur(8px);
+    }
+
+    .resort-world {
+      position: relative;
+      max-width: 1260px;
       margin: 0 auto;
-      perspective: 1200px;
     }
 
-    .tower-crown {
-      width: min(640px, 88%);
-      height: 54px;
-      margin: 0 auto -12px;
-      border-radius: 36px 36px 10px 10px;
-      background: linear-gradient(90deg, #4b5f82 0%, #98b4d8 22%, #ffffff 50%, #c4d6ec 78%, #455878 100%);
-      border: 2px solid rgba(113, 201, 255, 0.65);
-      border-bottom: none;
-      box-shadow: 0 -8px 28px rgba(113, 201, 255, 0.22), inset 0 5px 12px rgba(255,255,255,.85);
+    .roof-cornice {
+      width: min(1160px, 97%);
+      height: 28px;
+      margin: 0 auto;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #f3eee5 0%, var(--stone-mid) 100%);
+      border-bottom: 4px solid var(--stone-shadow);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       position: relative;
-      z-index: 2;
+      z-index: 5;
+    }
+
+    .apartment-body {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 54px 1fr 54px;
+      align-items: stretch;
+    }
+    .side-wing {
+      background:
+        repeating-linear-gradient(180deg, transparent 0 42px, rgba(140,127,112,.22) 42px 44px),
+        linear-gradient(90deg, var(--stone-warm), var(--stone-light));
+      box-shadow: inset -6px 0 14px rgba(45, 51, 61, 0.16);
+    }
+    .side-wing.right {
+      background:
+        repeating-linear-gradient(180deg, transparent 0 42px, rgba(140,127,112,.22) 42px 44px),
+        linear-gradient(270deg, var(--stone-warm), var(--stone-light));
+      box-shadow: inset 6px 0 14px rgba(45, 51, 61, 0.16);
     }
 
     .apartment-facade {
       position: relative;
-      z-index: 3;
-      padding: 44px 34px 38px;
-      border-radius: 32px;
-      transform: rotateX(2.5deg);
-      transform-style: preserve-3d;
+      padding: 48px 40px 34px;
       background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 2px, transparent 2px 44px),
-        linear-gradient(90deg, #3c4f70 0%, #7d97bc 14%, #dce8f7 35%, #ffffff 50%, #bfd3ec 72%, #5e7499 90%, #384966 100%);
-      border: 2px solid rgba(113, 201, 255, 0.6);
+        repeating-linear-gradient(180deg, transparent 0 48px, rgba(140,127,112,.14) 48px 49px),
+        linear-gradient(180deg, var(--stone-light) 0%, var(--stone-mid) 100%);
       box-shadow:
-        0 34px 86px rgba(0, 0, 0, 0.72),
-        0 0 42px rgba(113, 201, 255, 0.18),
-        inset 0 4px 16px rgba(255, 255, 255, 0.8),
-        inset 0 -14px 28px rgba(13, 30, 58, 0.55);
+        0 28px 64px rgba(0, 0, 0, 0.58),
+        inset 0 8px 18px rgba(255, 255, 255, 0.42),
+        inset 0 -12px 24px rgba(68, 60, 52, 0.22);
     }
 
-    .apartment-facade::before,
-    .apartment-facade::after {
-      content: "";
-      position: absolute;
-      bottom: 6px;
-      width: 42px;
-      height: 150px;
-      background: linear-gradient(180deg, #ff79d8 0%, #a58aff 55%, #4b3996 100%);
-      border: 2px solid rgba(255, 214, 245, 0.55);
-      z-index: -1;
-      box-shadow: 0 0 22px rgba(165, 138, 255, 0.35);
-    }
-    .apartment-facade::before { left: -32px; clip-path: polygon(100% 0, 0 100%, 100% 100%); }
-    .apartment-facade::after { right: -32px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-
-    .apartment-grid {
+    .facade-pillars-row {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
+      gap: 36px 26px;
     }
 
     .window-unit {
       position: relative;
       display: block;
       text-decoration: none;
-      border-radius: 26px;
-      padding: 12px;
-      background: linear-gradient(160deg, #ffffff 0%, #9ab4d6 55%, #475b7c 100%);
-      border: 2px solid rgba(113, 201, 255, 0.78);
-      box-shadow: 0 16px 30px rgba(5, 8, 22, 0.48), inset 0 2px 6px rgba(255, 255, 255, 0.9);
-      transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease;
+      border-radius: 68px 68px 8px 8px;
+      padding: 10px 10px 14px;
+      background: linear-gradient(180deg, #f5f0e7 0%, var(--stone-warm) 100%);
+      border: 1px solid rgba(140, 127, 112, 0.55);
+      box-shadow: 0 8px 18px rgba(34, 29, 24, 0.18), inset 0 2px 4px rgba(255, 255, 255, 0.7);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .window-unit:hover {
-      transform: translateY(-7px) scale(1.015);
-      box-shadow: 0 24px 42px rgba(0,0,0,.58), 0 0 28px rgba(113,201,255,.5);
+    .window-unit:hover { transform: translateY(-4px); box-shadow: 0 14px 26px rgba(0, 0, 0, 0.35); }
+    .window-unit::after {
+      content: "";
+      position: absolute;
+      left: -4px; right: -4px; bottom: -7px;
+      height: 10px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #f2ede4, var(--stone-shadow));
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.24);
     }
-
     .window-pane {
       position: relative;
-      height: 198px;
-      border-radius: 18px;
+      height: 214px;
+      border-radius: 58px 58px 6px 6px;
       overflow: hidden;
-      background: linear-gradient(180deg, #132c50 0%, #070d1e 100%);
-      box-shadow: inset 0 10px 22px rgba(0,0,0,.62), inset 0 0 0 2px rgba(113,201,255,.35);
+      background: #0f1622;
+      box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.65), inset 0 0 0 2px var(--iron);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 28px 18px 14px;
     }
-
     .curtain-left, .curtain-right {
-      position: absolute; top: 0; bottom: 0; width: 22%; z-index: 3; pointer-events: none;
-      transition: width 0.42s cubic-bezier(.22,1,.36,1);
-      background: repeating-linear-gradient(90deg, #4b6591 0 6px, #253654 6px 12px);
-      border-inline: 1px solid rgba(113, 201, 255, 0.35);
+      position: absolute; top: 0; bottom: 0; width: 16%; z-index: 3; pointer-events: none;
+      transition: width 0.38s ease;
+      background: repeating-linear-gradient(90deg, #c9b8a3 0 5px, #9d8b76 5px 10px);
+      opacity: 0.9;
     }
     .curtain-left { left: 0; }
     .curtain-right { right: 0; }
-    .window-unit:hover .curtain-left, .window-unit:hover .curtain-right { width: 7%; }
+    .window-unit:hover .curtain-left, .window-unit:hover .curtain-right { width: 4%; }
 
     .window-interior { position: absolute; inset: 0; z-index: 1; }
-    .interior-0 { background: radial-gradient(circle at 50% 30%, rgba(155,225,255,.55), #0d1a33 75%); }
-    .interior-1 { background: radial-gradient(circle at 50% 30%, rgba(196,166,255,.55), #13112e 75%); }
-    .interior-2 { background: radial-gradient(circle at 50% 30%, rgba(255,214,145,.52), #1d182b 75%); }
-    .interior-3 { background: radial-gradient(circle at 50% 30%, rgba(113,201,255,.52), #0a1b33 75%); }
-    .interior-4 { background: radial-gradient(circle at 50% 30%, rgba(255,155,216,.48), #221230 75%); }
-    .interior-5 { background: radial-gradient(circle at 50% 30%, rgba(126,242,198,.48), #0b212b 75%); }
+    .interior-0 { background: radial-gradient(circle at 50% 25%, rgba(113, 201, 255, 0.2), #111b2b 85%); }
+    .interior-1 { background: radial-gradient(circle at 50% 25%, rgba(165, 138, 255, 0.2), #171529 85%); }
+    .interior-2 { background: radial-gradient(circle at 50% 25%, rgba(135, 198, 178, 0.2), #112224 85%); }
 
-    /* Plants gently sway as if air is coming */
-    .plant-sway {
-      transform-origin: 50% 100%;
-      animation: breezeSway 4.2s ease-in-out infinite alternate;
+    /* GitHub repo preview card inside each window */
+    .repo-preview {
+      position: relative;
+      z-index: 2;
+      background: rgba(13, 17, 23, 0.9);
+      border: 1px solid rgba(201, 209, 217, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #e6edf3;
+      text-align: left;
+      backdrop-filter: blur(4px);
     }
-    @keyframes breezeSway {
-      0% { transform: rotate(-2.2deg) skewX(-1deg); }
-      50% { transform: rotate(1.4deg) skewX(0.8deg); }
-      100% { transform: rotate(3deg) skewX(1.6deg); }
+    .repo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
     }
+    .repo-name {
+      font: 600 12.5px 'Space Grotesk';
+      color: #79c0ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .repo-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 209, 217, 0.28);
+      color: #9ba3b4;
+      flex-shrink: 0;
+    }
+    .repo-desc {
+      margin-top: 5px;
+      font-size: 11px;
+      line-height: 1.42;
+      color: #b7c2d2;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .repo-meta {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: #8b949e;
+    }
+    .repo-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .lang-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #3178c6;
+    }
+    .lang-dot.html { background: #e34c26; }
 
-    /* Turtle slowly walks left/right away from hover */
+    .plant-sway { transform-origin: 50% 100%; animation: breezeSway 4.6s ease-in-out infinite alternate; }
+    @keyframes breezeSway { 0% { transform: rotate(-1.8deg); } 100% { transform: rotate(2.2deg); } }
     .turtle-prop {
-      position: absolute; bottom: 10px; left: 50%; z-index: 2; pointer-events: none;
+      position: absolute; bottom: 8px; left: 50%; z-index: 2; pointer-events: none;
       transform: translateX(-50%);
       transition: transform 1.6s cubic-bezier(.35,.05,.25,1);
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,.55));
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,.55));
     }
-
-    /* Flying cat that leaps between windows on hover */
     .leaping-cat {
-      position: fixed;
-      width: 68px;
-      height: 68px;
-      left: 0; top: 0;
-      z-index: 32;
-      pointer-events: none;
-      opacity: 0;
-      transform-origin: 50% 50%;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(255,121,216,.45));
+      position: fixed; width: 64px; height: 64px; left: 0; top: 0; z-index: 32;
+      pointer-events: none; opacity: 0; transform-origin: 50% 50%;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,.5));
       transition: opacity 0.18s ease;
     }
-
     .window-prop {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 8px rgba(175,236,255,.32));
+      position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,.55));
     }
 
-    /* Courtyard Dock & Airlock Gate */
-    .courtyard-row {
-      max-width: 1120px; margin: 28px auto 0;
-      display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 24px; align-items: end;
+    .jade-garden-strip {
+      margin-top: 32px;
+      padding: 10px 24px 4px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
     }
-    .apartment-gate { display: flex; align-items: flex-end; height: 178px; padding: 0 6px; }
-    .apartment-gate .pillar {
-      width: 34px; height: 100%; border-radius: 10px 10px 4px 4px;
-      background: linear-gradient(90deg, #4b5f82 0%, #eef6ff 45%, #7f98bd 82%, #455878 100%);
-      border: 1px solid rgba(113,201,255,.55);
-      box-shadow: inset 0 3px 8px rgba(255,255,255,.65), 0 12px 26px rgba(0,0,0,.5);
-    }
-    .apartment-gate .gate-bars {
-      flex: 1; height: 84%; border-top: 5px solid #71c9ff; border-bottom: 4px solid #71c9ff;
-      background: repeating-linear-gradient(90deg, transparent 0 11px, #2a3c5c 11px 16px);
-      box-shadow: inset 0 0 16px rgba(113,201,255,.25);
+    .jade-plant {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: 50% 100%;
+      animation: breezeSway 5s ease-in-out infinite alternate;
     }
 
-    .pool-deck {
-      position: relative; height: 186px; border-radius: 22px; padding: 18px 18px 0;
-      background: linear-gradient(170deg, #b8cde6 0%, #6f88ad 60%, #3d4f70 100%);
-      border: 2px solid rgba(113,201,255,.65);
-      box-shadow: 0 20px 44px rgba(0,0,0,.52), inset 0 3px 8px rgba(255,255,255,.65);
-      overflow: visible; z-index: 6;
+    .apartment-floor {
+      position: relative;
+      z-index: 6;
+      height: 212px;
+      margin-top: -2px;
+      border-radius: 0 0 24px 24px;
+      overflow: visible;
+      background: linear-gradient(180deg, #d7cec0 0%, #cfc3b1 72%, #cbb899 92%, #c2aa84 100%);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62);
+    }
+    .floor-sand-edge {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 22px;
+      border-radius: 0 0 24px 24px;
+      background:
+        repeating-linear-gradient(90deg, rgba(168,136,92,.22) 0 3px, transparent 3px 11px),
+        linear-gradient(180deg, rgba(214, 192, 155, 0) 0%, rgba(198, 170, 128, 0.58) 55%, rgba(176, 146, 102, 0.78) 100%);
+      pointer-events: none;
+      transition: transform 0.45s ease-out;
+    }
+    .floor-sand-edge.stirred { transform: translateY(-2px); }
+
+    .pool-basin {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 14px);
+      border-radius: 0 0 20px 20px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #e5dfd5 0%, #d2c8b8 14%, var(--pool-top) 26%, #347791 64%, var(--pool-deep) 100%);
+      box-shadow: inset 0 8px 18px rgba(10, 32, 46, 0.35);
     }
     .diving-board {
-      position: relative; width: 108px; height: 12px; margin-left: 16px; border-radius: 6px;
-      background: linear-gradient(180deg, #ffffff 0%, #71c9ff 100%);
-      box-shadow: 0 8px 16px rgba(0,0,0,.4), 0 0 14px rgba(113,201,255,.45);
+      position: relative;
+      z-index: 4;
+      width: 164px;
+      height: 11px;
+      margin: 22px 0 0 28px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #f5f2ec 0%, #b9afa2 100%);
+      border: 1px solid var(--iron);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.28);
+    }
+    .pool-waves {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 118px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .wave-layer {
+      position: absolute;
+      left: -15%;
+      width: 130%;
+      height: 44px;
+      border-radius: 45% 55% 0 0;
+      opacity: 0.45;
+    }
+    .wave-layer.w1 {
+      bottom: 34px;
+      background: radial-gradient(ellipse at 50% 10%, rgba(215, 242, 248, 0.55), rgba(61, 134, 158, 0.12) 72%);
+      animation: waveDriftA 6.5s ease-in-out infinite alternate;
+    }
+    .wave-layer.w2 {
+      bottom: 12px;
+      background: radial-gradient(ellipse at 50% 15%, rgba(162, 214, 226, 0.48), rgba(24, 72, 96, 0.25) 75%);
+      animation: waveDriftB 8.2s ease-in-out infinite alternate;
+    }
+    @keyframes waveDriftA { 0% { transform: translateX(-3%) translateY(0); } 100% { transform: translateX(3%) translateY(-4px); } }
+    @keyframes waveDriftB { 0% { transform: translateX(3%) translateY(0); } 100% { transform: translateX(-3%) translateY(3px); } }
+    .pool-ripple {
+      position: absolute; left: 42%; top: 58%; width: 54px; height: 16px; border-radius: 50%;
+      border: 2px solid rgba(242, 248, 250, 0.85); opacity: 0; transform: translate(-50%, -50%) scale(.4);
+    }
+    .sand-dust {
+      position: absolute;
+      border-radius: 50%;
+      background: #edd7b2;
+      box-shadow: 0 0 5px rgba(237, 215, 178, 0.7);
+      pointer-events: none;
+      animation: sandDustFly 0.9s ease-out forwards;
+    }
+    @keyframes sandDustFly {
+      0% { opacity: 0.88; transform: translate(-50%, -50%) scale(0.7); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 20px)), calc(-50% + var(--sy, -26px))) scale(1.25); }
     }
 
     .scuba-diver {
-      position: fixed; width: 66px; height: 86px; left: 0; top: 0; z-index: 30;
+      position: fixed; width: 62px; height: 80px; left: 0; top: 0; z-index: 30;
       pointer-events: none; opacity: 0; transform-origin: 50% 50%;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(113,201,255,.55));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
       transition: opacity 0.2s ease;
     }
 
-    .pool-water {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 86px; border-radius: 0 0 20px 20px;
-      background: linear-gradient(180deg, rgba(113,201,255,.82) 0%, rgba(19,78,138,.94) 55%, rgba(6,24,52,.98) 100%);
-      border-top: 3px solid rgba(220,248,255,.92);
-      box-shadow: inset 0 10px 24px rgba(255,255,255,.35); overflow: hidden;
+    /* Anchoring Section */
+    #anchoring {
+      padding: 108px 7% 104px;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(165, 138, 255, 0.14), transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(113, 201, 255, 0.12), transparent 55%),
+        linear-gradient(180deg, #090e1c 0%, #0c1428 55%, #091d38 100%);
+      border-top: 1px solid rgba(235, 228, 216, 0.16);
     }
-    .pool-ripple {
-      position: absolute; right: 26%; top: 6px; width: 32px; height: 10px; border-radius: 50%;
-      border: 2.5px solid rgba(255,255,255,.95); opacity: 0; transform: translate(-50%, -50%) scale(.4);
+    .anchoring-top {
+      max-width: 1160px; margin: 0 auto 38px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;
+    }
+    .anchoring-top h2 { font: 600 clamp(32px, 4.8vw, 56px) 'Space Grotesk'; letter-spacing: -1.6px; margin-top: 8px; }
+    .anchoring-top h2 span { color: var(--blue); }
+    .anchoring-top p.lead { max-width: 560px; color: #c2cfe6; font-size: 15px; line-height: 1.75; margin-top: 10px; }
+    .photo-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .upload-btn, .clear-btn {
+      padding: 11px 20px; border-radius: 999px; font: 600 13.5px 'Space Grotesk'; cursor: pointer;
+      border: 1px solid rgba(113, 201, 255, 0.55); background: rgba(113, 201, 255, 0.16); color: var(--white);
+    }
+    .clear-btn { border-color: rgba(235, 228, 216, 0.32); background: transparent; color: #c8d2e6; }
+    .anchoring-grid {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;
+    }
+    .hosting-card {
+      border-radius: 18px; overflow: hidden; background: rgba(15, 24, 46, 0.72);
+      border: 1px solid rgba(235, 228, 216, 0.18); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+      display: flex; flex-direction: column;
+    }
+    .hosting-photo-frame {
+      aspect-ratio: 4 / 3; background: linear-gradient(145deg, rgba(235, 228, 216, 0.12), rgba(20, 32, 58, 0.9));
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .hosting-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hosting-placeholder { text-align: center; padding: 20px; color: #a8b7d4; font-size: 13px; line-height: 1.6; }
+    .hosting-caption { padding: 16px 18px 18px; }
+    .hosting-caption strong { display: block; font: 600 16px 'Space Grotesk'; color: var(--white); }
+    .hosting-caption span { display: block; margin-top: 4px; font-size: 13px; color: #9db0d1; }
+
+    /* ============================================================
+       EDITORIAL SHOWCASE BEFORE CONTACT (#story-hub)
+       ============================================================ */
+    #story-hub {
+      padding: 112px 7% 92px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(113, 201, 255, 0.12), transparent 58%),
+        linear-gradient(180deg, #091d38 0%, #071326 100%);
+      border-top: 1px solid rgba(113, 201, 255, 0.2);
+    }
+    .story-hub-head { max-width: 780px; margin: 0 auto 44px; text-align: center; }
+    .story-hub-head h2 { font: 600 clamp(32px, 4.8vw, 56px) 'Space Grotesk'; letter-spacing: -1.6px; }
+    .story-hub-head h2 span { color: var(--blue); }
+    .story-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .story-card {
+      border-radius: 18px;
+      padding: 24px;
+      background: rgba(10, 22, 43, 0.78);
+      border: 1px solid rgba(113, 201, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .story-num { font-size: 11px; letter-spacing: 3px; color: var(--blue); font-weight: 600; }
+    .story-card h3 { font: 600 20px 'Space Grotesk'; color: var(--white); }
+    .story-card p { font-size: 14px; line-height: 1.65; color: #b7c8e6; }
+    .story-idea {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(113, 201, 255, 0.14);
+      font-size: 12.5px;
+      color: #8ab4e6;
     }
 
-    /* Next Section: Contact Me */
+    /* Single-line section navigator right above Contact Me */
+    .section-navigator {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 24px;
+      padding: 16px 7%;
+      background: #061022;
+      border-top: 1px solid rgba(113, 201, 255, 0.28);
+      border-bottom: 1px solid rgba(113, 201, 255, 0.28);
+      scrollbar-width: thin;
+    }
+    .section-navigator a {
+      color: #c5d7f2;
+      text-decoration: none;
+      font: 500 13.5px 'Space Grotesk';
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .section-navigator a:hover { color: var(--blue); }
+
+    /* Contact Me Section (most bottom) */
     #contact {
       position: relative;
       min-height: 86vh;
@@ -450,49 +690,29 @@
       background:
         radial-gradient(ellipse at 50% 0%, rgba(113, 201, 255, 0.22), transparent 58%),
         linear-gradient(180deg, #092447 0%, #051329 55%, #050816 100%);
-      border-top: 2px solid rgba(113, 201, 255, 0.45);
       overflow: hidden;
     }
     .contact-inner { position: relative; z-index: 2; max-width: 760px; }
     .contact-inner h2 { font: 600 clamp(34px, 5vw, 60px) 'Space Grotesk'; margin-top: 10px; letter-spacing: -1.5px; }
     .contact-inner h2 span { color: var(--blue); }
     .contact-inner .lead { color: #b7d7f7; margin-top: 14px; font-size: 16px; line-height: 1.75; }
-
-    .contact-form {
-      margin-top: 32px;
-      display: grid;
-      gap: 16px;
-      max-width: 580px;
-    }
+    .contact-form { margin-top: 32px; display: grid; gap: 16px; max-width: 580px; }
     .contact-form input,
     .contact-form textarea {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
+      width: 100%; padding: 14px 16px; border-radius: 14px;
       border: 1px solid rgba(113, 201, 255, 0.35);
-      background: rgba(8, 22, 46, 0.72);
-      color: var(--white);
-      font-family: inherit;
-      font-size: 14.5px;
-      outline: none;
+      background: rgba(8, 22, 46, 0.72); color: var(--white);
+      font-family: inherit; font-size: 14.5px; outline: none;
     }
     .contact-form input:focus,
-    .contact-form textarea:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 14px rgba(113, 201, 255, 0.25);
-    }
+    .contact-form textarea:focus { border-color: var(--blue); box-shadow: 0 0 14px rgba(113, 201, 255, 0.25); }
     .contact-submit {
-      width: fit-content;
-      padding: 13px 26px;
-      border-radius: 999px;
+      width: fit-content; padding: 13px 26px; border-radius: 999px;
       border: 1px solid rgba(113, 201, 255, 0.65);
       background: linear-gradient(90deg, rgba(113,201,255,.28), rgba(165,138,255,.28));
-      color: var(--white);
-      font: 600 14px 'Space Grotesk';
-      cursor: pointer;
+      color: var(--white); font: 600 14px 'Space Grotesk'; cursor: pointer;
     }
     .contact-status { font-size: 13.5px; color: var(--blue); min-height: 20px; }
-
     .bubble {
       position: fixed; border-radius: 50%; pointer-events: none; z-index: 29;
       background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(113,201,255,.25));
@@ -503,35 +723,32 @@
       0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.5); }
       100% { opacity: 0; transform: translate(-50%, -150%) scale(1.35); }
     }
-
-    @media (max-width: 820px) {
-      .courtyard-row { grid-template-columns: 1fr; }
-      .apartment-facade::before, .apartment-facade::after { display: none; }
+    @media (max-width: 960px) {
+      .apartment-body { grid-template-columns: 1fr; }
+      .side-wing { display: none; }
+      .facade-pillars-row { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
     }
-    @media (max-width: 700px) {
+    @media (max-width: 640px) {
+      .facade-pillars-row { grid-template-columns: 1fr; }
       .intro { left: 7%; top: 15%; right: 7%; }
       h1 { letter-spacing: -2px; }
       .earth, .earth-container { width: min(92vw, 68vh); height: min(92vw, 68vh); top: 86%; }
-      .apartment-facade { padding: 30px 18px; }
+      .apartment-facade { padding: 28px 16px; }
     }
   </style>
 </head>
-
 <body>
   <section class="space-section" id="home">
     <div class="scene">
       <nav><div class="logo">DHK<span>.</span></div></nav>
       <div class="stars" id="stars"></div>
-
       <div class="intro">
         <div class="eyebrow">✦ WELCOME TO MY UNIVERSE</div>
         <h1>Hello, World!<br>I'm <span>Divya.</span></h1>
         <div class="scroll-hint">नमस्ते · നമസ്കാരം · வணக்கம் · నమస్కారం</div>
       </div>
-
       <div class="shooting-star" id="shootingStar"></div>
       <div class="earth-container"><canvas id="earthCanvas"></canvas></div>
-
       <div class="earth">
         <div class="earth-clouds"></div>
         <div class="earth-content">
@@ -539,7 +756,6 @@
           <p>Curiosity is my compass. Creation is my journey.</p>
         </div>
       </div>
-
       <svg class="astronaut" id="astronaut" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="suitGrad" cx="35%" cy="25%" r="75%">
@@ -556,11 +772,11 @@
           <path d="M69 48 L83 66 L77 73" stroke="#e8edf6" stroke-width="12" fill="none" stroke-linecap="round"/>
         </g>
         <g id="leftLeg">
-          <path d="M42 84 L36 105" stroke="#e8edf6" stroke-width="13" stroke-linecap="round"/>
+          <path d="M42 84 L36 105" stroke="#e8edf6" stroke-width="13" fill="none" stroke-linecap="round"/>
           <ellipse cx="32" cy="108" rx="13" ry="7" fill="#8ba6ca"/>
         </g>
         <g id="rightLeg">
-          <path d="M61 84 L69 103" stroke="#e8edf6" stroke-width="13" stroke-linecap="round"/>
+          <path d="M61 84 L69 103" stroke="#e8edf6" stroke-width="13" fill="none" stroke-linecap="round"/>
           <ellipse cx="73" cy="106" rx="13" ry="7" fill="#8ba6ca"/>
         </g>
         <circle cx="52" cy="56" r="7" fill="#71c9ff"/>
@@ -594,65 +810,48 @@
     <p style="color:#aebbd9;max-width:550px;line-height:2;margin-top:20px">
       Every experience, every idea and every challenge has been another step in my journey. There's much more to explore.
     </p>
-
     <div class="education-stack" aria-label="Education timeline">
       <article class="edu-entry">
         <span class="edu-year">2024–2026</span>
         <h3>National Institute of Technology, Puducherry</h3>
         <p class="degree">Master of Technology - Computer Science and Engineering</p>
         <div class="edu-details">
-          <strong>Achievements:</strong> 
-          Academic Gold Medalist and Batch Topper
-          Highest Placement Package of the Class of 2026
-          Cracked two on-campus placement offers from product-based companies in the first semester
-          Highest GPA across all semesters
-          Qualified GATE CS &amp; GATE DA<br>
-          <strong>Roles &amp; Responsibilities:</strong> 
-          Placement Representative - M. Tech and M. Sc 2026 Batch
-          Class Representative - M. Tech CSE
-          Anchor, host, organizer for multiple cultural events at university
+          <strong>Achievements:</strong>
+          Academic Gold Medalist and Batch Topper, Highest Placement Package of the Class of 2026, two on-campus product-company offers in the first semester, highest GPA across all semesters, GATE CS &amp; GATE DA qualified.<br>
+          <strong>Roles &amp; Responsibilities:</strong>
+          Placement Representative (M.Tech &amp; M.Sc 2026 Batch), Class Representative (M.Tech CSE), anchor/host/organizer for cultural events.
         </div>
       </article>
-
       <article class="edu-entry">
         <span class="edu-year">2020–2024</span>
         <h3>Jawaharlal Nehru Technological University, Hyderabad</h3>
         <p class="degree">Bachelor of Technology - Computer Science and Engineering · Specialization: Artificial Intelligence &amp; Machine Learning</p>
         <div class="edu-details">
           <strong>Roles &amp; Responsibilities:</strong>
-          Designed and Executed the First Institutional Student Council
-          Project Leader, Peer Mentor, and Hackathon Organizer
-          Anchor, host, organizer for various college events and workshops with 3000+ attendees.
+          Designed and executed the First Institutional Student Council, Project Leader, Peer Mentor, Hackathon Organizer, and anchor/host/organizer for events &amp; workshops with 3,000+ attendees.
         </div>
       </article>
-
       <article class="edu-entry">
         <span class="edu-year">2020</span>
         <h3>Chinmaya Vidyalaya, Hyderabad</h3>
         <p class="degree">Board: Central Board of Secondary Education (CBSE) · CBSE 12th - Science</p>
         <div class="edu-details">
-          <strong>Achievements:</strong> 
-          Gold Medal in Physics, Computer Science
-          Graduated as Miss Chinmaya<br>
-          <strong>Roles &amp; Responsibilities:</strong> 
-          Achor and host for farewell and cultural events.
-          Active participant in clubs and inter-school competitions.
+          <strong>Achievements:</strong> Gold Medal in Physics &amp; Computer Science, Miss Chinmaya.<br>
+          <strong>Roles &amp; Responsibilities:</strong> Anchor and host for farewell/cultural events; active in clubs and inter-school competitions.
         </div>
       </article>
-
       <article class="edu-entry">
         <span class="edu-year">2018</span>
         <h3>Chinmaya Vidyalaya, Hyderabad</h3>
         <p class="degree">Board: Central Board of Secondary Education (CBSE) · CBSE 10th</p>
         <div class="edu-details">
-          <strong>Achievements:</strong> 
-          Gold Medal in Hindi<br>
+          <strong>Achievements:</strong> Gold Medal in Hindi.
         </div>
       </article>
     </div>
   </section>
 
-  <!-- Pink/purple roller skate above the marquee -->
+  <!-- Roller skate above the marquee -->
   <div class="skate-rail" id="skating" aria-hidden="true">
     <svg class="skate-runner" id="skateRunner" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -677,18 +876,15 @@
       <span>Clean Code</span><span class="glow-keyword">SOLID Principles</span><span>Test-Driven Development</span>
       <span class="glow-keyword">Software Refactoring</span><span>Linux</span><span class="glow-keyword">Linux Debugging</span>
       <span>Root Cause Analysis</span><span class="glow-keyword">System Software</span><span>Functional Modeling</span>
-      <span class="glow-keyword">Firmware Development</span><span>Firmware Integration</span><span class="glow-keyword">Pre-Silicon Validation</span>
-      <span>Intel Simics</span><span class="glow-keyword">Platform Bring-up</span><span>BIOS</span><span class="glow-keyword">Linux Boot</span>
-      <span>SPI</span><span class="glow-keyword">eSPI</span><span>DMA</span><span class="glow-keyword">NVMe</span><span class="glow-keyword">VMD</span><span>PCIe</span>
-      <span class="glow-keyword">Hardware-Software Integration</span><span>Virtual Platforms</span><span class="glow-keyword">System Debugging</span>
-      <span>Unit Testing</span><span class="glow-keyword">Integration Testing</span><span class="glow-keyword">Functional Testing</span>
-      <span class="glow-keyword">Test Automation</span><span>Code Review</span>
+      <span class="glow-keyword">Firmware Development</span><span>Firmware Integration</span>
+      <span>Intel Simics</span><span class="glow-keyword">Platform Bring-up</span><span class="glow-keyword">Hardware-Software Integration</span><span>Virtual Platforms</span><span class="glow-keyword">System Debugging</span>
+      <span>Code Review</span>
     </div>
     <div class="track" data-dir="1">
       <span class="glow-keyword">Artificial Intelligence</span><span>Machine Learning</span><span class="glow-keyword">Deep Learning</span>
-      <span>Generative AI</span><span class="glow-keyword">Agentic AI</span><span>AI Agents</span><span class="glow-keyword">Multi-Agent Systems</span>
+      <span>Generative AI</span><span class="glow-keyword">Agentic AI</span><span class="glow-keyword">Multi-Agent Systems</span>
       <span>Prompt Engineering</span><span class="glow-keyword">Agent Development Kit</span><span>AI Research Agents</span>
-      <span class="glow-keyword">Computer Vision</span><span>Image Processing</span><span class="glow-keyword">Natural Language Processing</span>
+      <span>Computer Vision</span><span>Image Processing</span><span class="glow-keyword">Natural Language Processing</span>
     </div>
     <div class="track" data-dir="-1">
       <span class="glow-keyword">Google Cloud Platform</span><span>DevOps</span><span class="glow-keyword">CI/CD</span><span>GitHub Actions</span>
@@ -704,130 +900,358 @@
     </div>
   </section>
 
-  <!-- 3D Stylistic Apartment Tower -->
+  <!-- Architectural Residence + 3D Clouds + 12 GitHub Preview Windows -->
   <section id="projects" aria-label="Project windows">
     <div class="projects-header">
       <p class="eyebrow">✦ PROJECTS</p>
-      <h2>Peek into my project <span>pages.</span></h2>
-      <p class="sub">Hover a window to draw back the shutters; hover the cat's window to watch it leap across panes.</p>
+      <h2>Peek into my GitHub <span>repositories.</span></h2>
+      <p class="sub">12 architectural windows showing live-style repository previews—hover to open the shutters or watch the cat leap.</p>
     </div>
 
-    <div class="apartment-tower">
-      <div class="tower-crown" aria-hidden="true"></div>
-      <div class="apartment-facade">
-        <div class="apartment-grid" id="apartmentGrid">
-          <a class="window-unit" data-win="0" href="https://divziv.github.io/agriflow/" target="_blank" rel="noopener noreferrer" aria-label="Project 1">
-            <div class="window-pane">
-              <div class="window-interior interior-0"></div>
-              <span class="curtain-left"></span><span class="curtain-right"></span>
-              <svg class="window-prop plant-sway" width="62" height="62" viewBox="0 0 64 64">
-                <defs><linearGradient id="pot1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f2a682"/><stop offset="100%" stop-color="#9e4d2e"/></linearGradient></defs>
-                <path d="M20 42h24l-3 16H23z" fill="url(#pot1)" stroke="#ffd8c2" stroke-width="1.5"/>
-                <path d="M32 42C32 27 18 22 14 29c9 3 14 8 18 13zm0 0c0-15 14-20 18-13-9 3-14 8-18 13zm0 0V17" stroke="#6ee7b7" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-              </svg>
-            </div>
-          </a>
+    <div class="cloud-sky-3d" id="cloudSky3D" aria-hidden="true">
+      <div class="cloud-3d-cluster" data-speed="0.055" data-depth="1.08" style="top:16px;">
+        <div class="cloud-base-shadow"></div>
+        <span class="cloud-puff" style="width:138px;height:66px;left:0;top:24px;background:radial-gradient(circle at 34% 24%,#f8f4ed,#cfd3da 62%,#7b8799 100%);"></span>
+        <span class="cloud-puff" style="width:152px;height:108px;left:56px;top:0;background:radial-gradient(circle at 40% 20%,#ffffff,#d8dde4 60%,#748094 100%);"></span>
+        <span class="cloud-puff" style="width:128px;height:78px;left:156px;top:16px;background:radial-gradient(circle at 42% 24%,#f4eae5,#cbbdc0 62%,#7d7c91 100%);"></span>
+        <span class="cloud-puff" style="width:110px;height:56px;left:224px;top:34px;background:radial-gradient(circle at 38% 28%,#e6ecf2,#b8c3cf 65%,#717c8f 100%);"></span>
+      </div>
+      <div class="cloud-3d-cluster" data-speed="0.042" data-depth="0.92" style="top:34px;">
+        <div class="cloud-base-shadow"></div>
+        <span class="cloud-puff" style="width:124px;height:58px;left:0;top:20px;background:radial-gradient(circle at 35% 26%,#e7eef5,#bcc7d3 64%,#758296 100%);"></span>
+        <span class="cloud-puff" style="width:138px;height:94px;left:50px;top:0;background:radial-gradient(circle at 42% 20%,#fbf8f3,#d3d8e0 62%,#768296 100%);"></span>
+        <span class="cloud-puff" style="width:116px;height:66px;left:140px;top:18px;background:radial-gradient(circle at 45% 26%,#efe0de,#c4b4b9 64%,#7a768c 100%);"></span>
+      </div>
+      <div class="cloud-3d-cluster" data-speed="0.066" data-depth="1.14" style="top:10px;">
+        <div class="cloud-base-shadow"></div>
+        <span class="cloud-puff" style="width:130px;height:62px;left:0;top:22px;background:radial-gradient(circle at 35% 24%,#f2e8e4,#cbc1c0 62%,#7f8799 100%);"></span>
+        <span class="cloud-puff" style="width:146px;height:102px;left:54px;top:0;background:radial-gradient(circle at 40% 20%,#ffffff,#d6dce4 60%,#748094 100%);"></span>
+        <span class="cloud-puff" style="width:122px;height:70px;left:148px;top:20px;background:radial-gradient(circle at 42% 26%,#dde6ef,#b5c2ce 64%,#727e91 100%);"></span>
+      </div>
+    </div>
 
-          <a class="window-unit" data-win="1" href="https://divziv.github.io/qos-qoe-studio/" target="_blank" rel="noopener noreferrer" aria-label="Project 2">
-            <div class="window-pane">
-              <div class="window-interior interior-1"></div>
-              <span class="curtain-left"></span><span class="curtain-right"></span>
-              <svg class="window-prop cat-anchor" id="catAnchor" width="60" height="60" viewBox="0 0 64 64">
-                <defs><radialGradient id="catG" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffe1c2"/><stop offset="100%" stop-color="#d48955"/></radialGradient></defs>
-                <ellipse cx="32" cy="43" rx="13" ry="12" fill="url(#catG)" stroke="#fff3e6" stroke-width="1.5"/>
-                <circle cx="32" cy="27" r="11" fill="url(#catG)" stroke="#fff3e6" stroke-width="1.5"/>
-                <path d="M22 22l2-11 8 7zm20 0l-2-11-8 7z" fill="url(#catG)"/>
-                <circle cx="28" cy="27" r="2" fill="#182138"/><circle cx="36" cy="27" r="2" fill="#182138"/>
-              </svg>
-            </div>
-          </a>
+    <div class="resort-world">
+      <div class="roof-cornice" aria-hidden="true"></div>
 
-          <a class="window-unit" data-win="2" href="https://divziv.github.io/response-classifier/" target="_blank" rel="noopener noreferrer" aria-label="Project 3">
-            <div class="window-pane">
-              <div class="window-interior interior-2"></div>
-              <span class="curtain-left"></span><span class="curtain-right"></span>
-              <svg class="turtle-prop" id="turtleProp" width="68" height="52" viewBox="0 0 72 56">
-                <defs><radialGradient id="shellG" cx="38%" cy="28%" r="70%"><stop offset="0%" stop-color="#9cf2cf"/><stop offset="100%" stop-color="#2e8b69"/></radialGradient></defs>
-                <path d="M14 39c0-16 11-24 22-24s22 8 22 24z" fill="url(#shellG)" stroke="#d7fff0" stroke-width="1.8"/>
-                <circle cx="59" cy="35" r="6.5" fill="#7ce0b8" stroke="#e8fff6" stroke-width="1.4"/>
-                <rect x="21" y="39" width="7" height="9" rx="3.5" fill="#3a9b78"/><rect x="44" y="39" width="7" height="9" rx="3.5" fill="#3a9b78"/>
-              </svg>
-            </div>
-          </a>
+      <div class="apartment-body">
+        <div class="side-wing left" aria-hidden="true"></div>
 
-          <a class="window-unit" data-win="3" href="https://divziv.github.io/platform-bringup/" target="_blank" rel="noopener noreferrer" aria-label="Project 4">
-            <div class="window-pane">
-              <div class="window-interior interior-3"></div>
-              <span class="curtain-left"></span><span class="curtain-right"></span>
-              <svg class="window-prop" width="64" height="60" viewBox="0 0 72 64">
-                <path d="M34 36L23 57M34 36l13 21M34 36v21" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M16 32L55 12l6 11-39 20z" fill="#71c9ff" stroke="#ffffff" stroke-width="2.2"/>
-                <circle cx="36" cy="36" r="4" fill="#a58aff"/>
-              </svg>
-            </div>
-          </a>
+        <div class="apartment-facade">
+          <div class="facade-pillars-row" id="apartmentGrid">
+            <!-- 1 -->
+            <a class="window-unit" data-win="0" href="https://github.com/divziv/CrimeScope-AI" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-0"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">CrimeScope-AI</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">From crime records to actionable intelligence in seconds.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>TypeScript</span><span>Updated 2 days ago</span></div>
+                </div>
+                <svg class="window-prop plant-sway" width="52" height="52" viewBox="0 0 64 64">
+                  <path d="M22 44h20l-2.5 14h-15z" fill="#b88468"/><path d="M32 44V20" stroke="#7da393" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </a>
+            <!-- 2 -->
+            <a class="window-unit" data-win="1" href="https://github.com/divziv/Team-Page" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-1"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">Team-Page</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">Clean responsive team directory and member showcase layout.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot html"></i>HTML</span><span>Updated 2 days ago</span></div>
+                </div>
+                <svg class="window-prop cat-anchor" id="catAnchor" width="54" height="54" viewBox="0 0 64 64">
+                  <ellipse cx="32" cy="43" rx="12.5" ry="11.5" fill="#d8a384"/><circle cx="32" cy="27" r="10.5" fill="#d8a384"/>
+                  <path d="M22 22l2-10 8 6zm20 0l-2-10-8 6z" fill="#d8a384"/><circle cx="28" cy="27" r="1.8" fill="#1e222b"/><circle cx="36" cy="27" r="1.8" fill="#1e222b"/>
+                </svg>
+              </div>
+            </a>
+            <!-- 3 -->
+            <a class="window-unit" data-win="2" href="https://github.com/divziv/Hirely-Founder-Co-Pilot" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-2"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">Hirely-Founder-Co-Pilot</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">Vernacular GenAI Founder Co-Pilot for validation, finance, funding, and mentor matching across India.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>GenAI</span><span>Updated 2 days ago</span></div>
+                </div>
+                <svg class="turtle-prop" id="turtleProp" width="58" height="44" viewBox="0 0 72 56">
+                  <path d="M14 39c0-15 11-23 22-23s22 8 22 23z" fill="#6b9684"/><circle cx="59" cy="35" r="6" fill="#88b09e"/>
+                </svg>
+              </div>
+            </a>
+            <!-- 4 -->
+            <a class="window-unit" data-win="3" href="https://github.com/divziv/SmartLead-AI" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-0"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">SmartLead-AI</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">Voice-enabled smart banking assistant supporting lending workflows in regional languages.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>TypeScript</span><span>Updated on Oct 7</span></div>
+                </div>
+              </div>
+            </a>
+            <!-- 5 -->
+            <a class="window-unit" data-win="4" href="https://github.com/divziv/CommunityOS" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-1"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">CommunityOS</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">AI agents that monitor communities, predict problems, and coordinate responses before crises.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>TypeScript</span><span>Updated on Oct 7</span></div>
+                </div>
+              </div>
+            </a>
+            <!-- 6 -->
+            <a class="window-unit" data-win="5" href="https://github.com/divziv/Lucky-House" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-2"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">Lucky-House</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">Tambola Game caller built for both physical rooms and virtual sessions.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>TypeScript</span><span>Updated on Oct 7</span></div>
+                </div>
+              </div>
+            </a>
+            <!-- 7 -->
+            <a class="window-unit" data-win="6" href="https://github.com/divziv/SevaSetu" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-0"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">SevaSetu</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">Offline-first AI platform for volunteers, NGOs, and CSR collaboration.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>TypeScript</span><span>Updated on Jul 14</span></div>
+                </div>
+              </div>
+            </a>
+            <!-- 8 -->
+            <a class="window-unit" data-win="7" href="https://github.com/divziv/Hirely" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-1"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">Hirely</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">AI-powered candidate discovery and recruitment platform for modern talent evaluation.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>TypeScript</span><span>Updated on Jul 1</span></div>
+                </div>
+              </div>
+            </a>
+            <!-- 9 -->
+            <a class="window-unit" data-win="8" href="https://github.com/divziv/VektorOps" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-2"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">VektorOps</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">Telemetry network for distributed observability and signal routing.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>TypeScript</span><span>Updated on Jun 13</span></div>
+                </div>
+              </div>
+            </a>
+            <!-- 10 -->
+            <a class="window-unit" data-win="9" href="https://github.com/divziv/CineForma" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-0"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">CineForma</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">Pre-visualization studio for scene blocking, framing, and shot planning.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>TypeScript</span><span>Updated on Jun 13</span></div>
+                </div>
+              </div>
+            </a>
+            <!-- 11 -->
+            <a class="window-unit" data-win="10" href="https://github.com/divziv/OrbitIQ" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-1"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">OrbitIQ</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">Orbital intelligence and telemetry workspace placeholder.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>TypeScript</span><span>GitHub preview</span></div>
+                </div>
+              </div>
+            </a>
+            <!-- 12 -->
+            <a class="window-unit" data-win="11" href="https://github.com/divziv/agriflow" target="_blank" rel="noopener noreferrer">
+              <div class="window-pane">
+                <div class="window-interior interior-2"></div>
+                <span class="curtain-left"></span><span class="curtain-right"></span>
+                <div class="repo-preview">
+                  <div class="repo-top"><span class="repo-name">AgriFlow</span><span class="repo-badge">Public</span></div>
+                  <p class="repo-desc">Multi-agent crisis &amp; flood coordination built with Gemini and live weather APIs.</p>
+                  <div class="repo-meta"><span class="repo-lang"><i class="lang-dot"></i>Agentic AI</span><span>APAC Top 15</span></div>
+                </div>
+              </div>
+            </a>
+          </div>
 
-          <a class="window-unit" data-win="4" href="https://divziv.github.io/visual-coding-blocks/" target="_blank" rel="noopener noreferrer" aria-label="Project 5">
-            <div class="window-pane">
-              <div class="window-interior interior-4"></div>
-              <span class="curtain-left"></span><span class="curtain-right"></span>
-              <svg class="window-prop plant-sway" width="62" height="62" viewBox="0 0 64 64">
-                <circle cx="23" cy="33" r="10" fill="#4ade80"/><circle cx="41" cy="33" r="10" fill="#16a34a"/><circle cx="32" cy="23" r="11" fill="#bbf7d0"/>
-                <rect x="22" y="42" width="20" height="13" rx="4" fill="#d99b78" stroke="#ffe4d1" stroke-width="1.4"/>
+          <div class="jade-garden-strip" aria-hidden="true">
+            <div class="jade-plant">
+              <svg width="44" height="46" viewBox="0 0 48 48">
+                <path d="M15 33h18l-2 11h-14z" fill="#b88d74"/>
+                <ellipse cx="18" cy="26" rx="5.5" ry="3.2" transform="rotate(-24 18 26)" fill="#6d9685"/>
+                <ellipse cx="30" cy="25" rx="5.5" ry="3.2" transform="rotate(24 30 25)" fill="#587e6f"/>
+                <ellipse cx="24" cy="18" rx="6" ry="3.5" fill="#89b09f"/>
               </svg>
             </div>
-          </a>
-
-          <a class="window-unit" data-win="5" href="https://divziv.github.io/rapid-prototypes/" target="_blank" rel="noopener noreferrer" aria-label="Project 6">
-            <div class="window-pane">
-              <div class="window-interior interior-5"></div>
-              <span class="curtain-left"></span><span class="curtain-right"></span>
-              <svg class="window-prop plant-sway" width="62" height="62" viewBox="0 0 64 64">
-                <path d="M21 43h22l-2.5 14h-17z" fill="#c28367" stroke="#ffdfd1" stroke-width="1.4"/>
-                <path d="M32 42L20 29l12 5 12-5-12 13zm0-7l-7-15 7 7 7-7-7 15z" fill="#6ee7b7"/>
+            <div class="jade-plant" style="animation-delay:-1.3s">
+              <svg width="40" height="42" viewBox="0 0 48 48">
+                <path d="M16 34h16l-1.8 10h-12.4z" fill="#c7b59e"/>
+                <ellipse cx="19" cy="27" rx="5" ry="3" transform="rotate(-20 19 27)" fill="#6d9685"/>
+                <ellipse cx="29" cy="26" rx="5" ry="3" transform="rotate(20 29 26)" fill="#89b09f"/>
               </svg>
             </div>
-          </a>
+            <div class="jade-plant" style="animation-delay:-2.5s">
+              <svg width="46" height="48" viewBox="0 0 48 48">
+                <path d="M15 33h18l-2 11h-14z" fill="#a8816b"/>
+                <ellipse cx="17" cy="25" rx="5.5" ry="3.2" transform="rotate(-28 17 25)" fill="#587e6f"/>
+                <ellipse cx="31" cy="25" rx="5.5" ry="3.2" transform="rotate(28 31 25)" fill="#6d9685"/>
+                <ellipse cx="24" cy="17" rx="6" ry="3.5" fill="#9bc2b2"/>
+              </svg>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <div class="courtyard-row">
-      <div class="apartment-gate" aria-label="apartment courtyard gate">
-        <div class="pillar"></div><div class="gate-bars"></div><div class="pillar"></div>
+        <div class="side-wing right" aria-hidden="true"></div>
       </div>
 
-      <div class="pool-deck" id="poolDeck">
-        <div class="diving-board"></div>
-        <div class="pool-water"><div class="pool-ripple" id="poolRipple"></div></div>
+      <div class="apartment-floor" id="apartmentFloor" aria-label="Apartment floor with pool and sandy edge">
+        <div class="pool-basin" id="poolDeck">
+          <div class="diving-board"></div>
+          <div class="pool-waves" aria-hidden="true">
+            <div class="wave-layer w1"></div>
+            <div class="wave-layer w2"></div>
+          </div>
+          <div class="pool-ripple" id="poolRipple"></div>
+        </div>
+        <div class="floor-sand-edge" id="floorSandEdge" aria-hidden="true"></div>
       </div>
     </div>
   </section>
 
-  <!-- Leaping cat sprite for window-to-window jumps -->
-  <svg class="leaping-cat" id="leapingCat" viewBox="0 0 64 64" aria-hidden="true">
-    <defs><radialGradient id="leapCatG" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffe1c2"/><stop offset="100%" stop-color="#d48955"/></radialGradient></defs>
-    <path d="M12 46 Q4 30 14 22" stroke="#d48955" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <ellipse cx="34" cy="39" rx="15" ry="10" fill="url(#leapCatG)" stroke="#fff3e6" stroke-width="1.4"/>
-    <circle cx="48" cy="29" r="9.5" fill="url(#leapCatG)" stroke="#fff3e6" stroke-width="1.4"/>
-    <path d="M42 23l2-9 6 6zm10 0l2-9-6 6z" fill="url(#leapCatG)"/>
-    <circle cx="51" cy="28" r="1.8" fill="#182138"/>
-  </svg>
+  <!-- Hosting & Anchoring Section -->
+  <section id="anchoring" aria-label="Anchoring and hosting">
+    <div class="anchoring-top">
+      <div>
+        <p class="eyebrow">✦ ON STAGE &amp; MIC</p>
+        <h2>Anchoring &amp; <span>hosting.</span></h2>
+        <p class="lead">
+          Emceeing conferences, facilitating masterclasses, and hosting hackathons and campus gatherings—add your hosting and anchoring photos below.
+        </p>
+      </div>
+      <div class="photo-actions">
+        <label class="upload-btn" for="hostingPhotoInput">Add Hosting Photos</label>
+        <input type="file" id="hostingPhotoInput" accept="image/*" multiple hidden>
+        <button type="button" class="clear-btn" id="clearHostingPhotos">Reset Slots</button>
+      </div>
+    </div>
 
-  <!-- Scuba diver diving into the Contact Me section -->
+    <div class="anchoring-grid" id="anchoringGrid">
+      <article class="hosting-card" data-slot="0">
+        <div class="hosting-photo-frame">
+          <div class="hosting-placeholder">GHCI Emcee &amp; Stage Hosting<br>Click “Add Hosting Photos” to insert</div>
+        </div>
+        <div class="hosting-caption">
+          <strong>Grace Hopper Celebration India</strong>
+          <span>Hopper Emcee &amp; masterclass facilitation</span>
+        </div>
+      </article>
+      <article class="hosting-card" data-slot="1">
+        <div class="hosting-photo-frame">
+          <div class="hosting-placeholder">Hackathons &amp; Workshops<br>Click “Add Hosting Photos” to insert</div>
+        </div>
+        <div class="hosting-caption">
+          <strong>Tech Summits &amp; Community</strong>
+          <span>Panel moderation &amp; live Q&amp;A</span>
+        </div>
+      </article>
+      <article class="hosting-card" data-slot="2">
+        <div class="hosting-photo-frame">
+          <div class="hosting-placeholder">Cultural &amp; Academic Events<br>Click “Add Hosting Photos” to insert</div>
+        </div>
+        <div class="hosting-caption">
+          <strong>Campus &amp; Farewell Hosting</strong>
+          <span>Stage direction &amp; crowd engagement</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Editorial Showcase Before Contact -->
+  <section id="story-hub" aria-label="Story, recognition, certifications, events, and creative corner">
+    <div class="story-hub-head">
+      <p class="eyebrow">✦ EDITORIAL INDEX</p>
+      <h2>Beyond the <span>timeline.</span></h2>
+    </div>
+    <div class="story-grid">
+      <article class="story-card">
+        <span class="story-num">01. ABOUT ME – MY STORY</span>
+        <h3>Systems, Agentic AI &amp; Vibe Coding</h3>
+        <p>Personal introduction, multilingual roots, and pairing clean code and SOLID architecture with AI-assisted prototyping and multi-agent workflows.</p>
+        <div class="story-idea">Creative idea: A 3D character or avatar that introduces you.</div>
+      </article>
+      <article class="story-card">
+        <span class="story-num">03. ACHIEVEMENTS &amp; RECOGNITION</span>
+        <h3>Medals, GATE &amp; Hackathons</h3>
+        <p>NIT Puducherry M.Tech Gold Medalist &amp; Batch Topper, GATE CS/DA qualifier, Intel recognitions, and APAC Gen AI Academy placement.</p>
+        <div class="story-idea">Creative idea: A 3D trophy room with interactive award displays.</div>
+      </article>
+      <article class="story-card">
+        <span class="story-num">04. CERTIFICATIONS &amp; WORKSHOPS</span>
+        <h3>Verified Foundations</h3>
+        <p>Intel SWIFT belts, AWS Academy cloud &amp; ML credentials, Google AI Essentials, Qualcomm AI upskilling, and Udacity nanodegrees.</p>
+        <div class="story-idea">Creative idea: A virtual certificate gallery.</div>
+      </article>
+      <article class="story-card">
+        <span class="story-num">05. MY EXPERIENCES &amp; EVENTS</span>
+        <h3>Stage, Mic &amp; Leadership</h3>
+        <p>GHCI emceeing, AnitaB.org India leadership, community facilitation, and 3,000+ attendee campus workshops.</p>
+        <div class="story-idea">Creative idea: A 3D event stage with a microphone and photo memories.</div>
+      </article>
+      <article class="story-card">
+        <span class="story-num">06. BEYOND THE CODE – CREATIVE CORNER</span>
+        <h3>Craft, Travel &amp; Curiosity</h3>
+        <p>Competitive programming, photography, writing, design exploration, and outdoor adventures outside software.</p>
+        <div class="story-idea">Creative idea: An interactive gallery or creative studio.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Single-line Section Navigator -->
+  <div class="section-navigator" aria-label="Section navigation">
+    <a href="#home">Home</a>
+    <a href="#about">Education</a>
+    <a href="#projects">12-Window Repos</a>
+    <a href="#anchoring">Anchoring</a>
+    <a href="#story-hub">01 · 03 · 04 · 05 · 06</a>
+    <a href="#contact">Contact Me</a>
+  </div>
+
+  <!-- Leaping cat sprite & Scuba diver -->
+  <svg class="leaping-cat" id="leapingCat" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M12 46 Q4 30 14 22" stroke="#d8a384" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="39" rx="14.5" ry="9.5" fill="#d8a384"/>
+    <circle cx="48" cy="29" r="9" fill="#d8a384"/>
+    <path d="M42 23l2-8 6 5zm10 0l2-8-6 5z" fill="#d8a384"/>
+    <circle cx="51" cy="28" r="1.6" fill="#1e222b"/>
+  </svg>
   <svg class="scuba-diver" id="scubaDiver" viewBox="0 0 80 110" aria-hidden="true">
-    <defs>
-      <linearGradient id="tankGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#9ee0ff"/><stop offset="55%" stop-color="#eef6ff"/><stop offset="100%" stop-color="#5a769e"/>
-      </linearGradient>
-    </defs>
-    <rect x="18" y="34" width="14" height="36" rx="7" fill="url(#tankGrad)" stroke="#71c9ff" stroke-width="1.8"/>
-    <path d="M32 34h18l4 32H30z" fill="#1b3a66" stroke="#71c9ff" stroke-width="1.8"/>
-    <circle cx="42" cy="21" r="12" fill="#132c50" stroke="#e8f6ff" stroke-width="2.5"/>
-    <ellipse cx="46" cy="21" rx="7" ry="6" fill="#71c9ff" opacity="0.85"/>
-    <path d="M48 40l18 14M32 42l-10 16" stroke="#1b3a66" stroke-width="7" stroke-linecap="round"/>
-    <path d="M35 66l-5 24M47 66l6 24" stroke="#1b3a66" stroke-width="7.5" stroke-linecap="round"/>
-    <path d="M23 90h13l-3 12H20zM47 90h14l4 12H48z" fill="#ff79d8"/>
+    <rect x="18" y="34" width="13" height="35" rx="6" fill="#aeb8c4" stroke="#2d333d" stroke-width="1.6"/>
+    <path d="M31 34h18l4 32H30z" fill="#23374d"/>
+    <circle cx="42" cy="21" r="11.5" fill="#192533" stroke="#d8e2ec" stroke-width="2"/>
+    <ellipse cx="46" cy="21" rx="6.5" ry="5.5" fill="#77a6b8"/>
+    <path d="M48 40l17 13M31 42l-9 15" stroke="#23374d" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M35 66l-5 23M47 66l6 23" stroke="#23374d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M23 89h12l-3 11H20zM47 89h13l4 11H48z" fill="#4f6d7a"/>
   </svg>
 
   <!-- Contact Me Section -->
@@ -835,8 +1259,7 @@
     <div class="contact-inner">
       <p class="eyebrow">✦ CONTACT ME</p>
       <h2>Let's build something <span>extraordinary.</span></h2>
-      <p class="lead">Open to software engineering, AI/ML, and technical enablement roles—or just a good conversation.</p>
-
+      <p class="lead">Open to software engineering, agentic AI/ML, vibe-coded systems, and technical enablement roles.</p>
       <form class="contact-form" id="contactForm">
         <input type="text" name="name" placeholder="Your name" required>
         <input type="email" name="email" placeholder="Your email" required>
@@ -859,7 +1282,6 @@
       star.style.animationDelay = (Math.random() * 5) + "s";
       stars.appendChild(star);
     }
-
     const section = document.querySelector(".space-section");
     const scene = document.querySelector(".scene");
     const astronaut = document.getElementById("astronaut");
@@ -873,15 +1295,40 @@
     const skateRunner = document.getElementById("skateRunner");
     const skateRail = document.getElementById("skating");
     const poolDeck = document.getElementById("poolDeck");
+    const apartmentFloor = document.getElementById("apartmentFloor");
+    const floorSandEdge = document.getElementById("floorSandEdge");
+    const anchoringSection = document.getElementById("anchoring");
     const scubaDiver = document.getElementById("scubaDiver");
     const poolRipple = document.getElementById("poolRipple");
     const contactSection = document.getElementById("contact");
-
-    let ticking = false, wasDissolving = false;
+    let ticking = false, wasDissolving = false, lastScrollSand = 0;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const smoothStep = (t) => t * t * (3 - 2 * t);
     const quadBezier = (p0, p1, p2, t) => { const u = 1 - t; return u*u*p0 + 2*u*t*p1 + t*t*p2; };
     const quadBezierTangent = (p0, p1, p2, t) => 2*(1-t)*(p1-p0) + 2*t*(p2-p1);
+
+    const cloudClusters = Array.from(document.querySelectorAll(".cloud-3d-cluster"));
+    const cloudState = cloudClusters.map((el, idx) => ({
+      el,
+      speed: Number(el.dataset.speed) || 0.055,
+      depth: Number(el.dataset.depth) || 1,
+      x: -260 + idx * (window.innerWidth * 0.46),
+      phase: idx * 1.9
+    }));
+    let lastCloudTs = performance.now();
+    function tickClouds(now) {
+      const dt = Math.min(60, now - lastCloudTs);
+      lastCloudTs = now;
+      cloudState.forEach((c) => {
+        c.x += c.speed * dt;
+        if (c.x > window.innerWidth + 320) c.x = -340;
+        const bob = Math.sin(now * 0.00075 + c.phase) * 6;
+        c.el.style.transform = `translate3d(${c.x}px, ${bob}px, 0) scale(${c.depth}) rotateY(${Math.sin(now * 0.00035 + c.phase) * 7}deg)`;
+        c.el.style.opacity = String(clamp(1 - Math.max(0, (c.x - (window.innerWidth - 30)) / 360), 0.12, 0.96));
+      });
+      requestAnimationFrame(tickClouds);
+    }
+    requestAnimationFrame(tickClouds);
 
     function spawnPixieGrain(x, y) {
       const g = document.createElement("span");
@@ -897,7 +1344,6 @@
       scene.appendChild(g);
       g.addEventListener("animationend", () => g.remove(), { once: true });
     }
-
     function spawnFuelDust(x, y, tx, ty) {
       const g = document.createElement("span");
       g.className = "fuel-dust";
@@ -910,7 +1356,6 @@
       document.body.appendChild(g);
       g.addEventListener("animationend", () => g.remove(), { once: true });
     }
-
     function spawnBubble(x, y) {
       const b = document.createElement("span");
       b.className = "bubble";
@@ -921,38 +1366,82 @@
       document.body.appendChild(b);
       b.addEventListener("animationend", () => b.remove(), { once: true });
     }
+    function spawnSandGrain(px, py, boost = 1) {
+      if (!apartmentFloor) return;
+      const speck = document.createElement("span");
+      speck.className = "sand-dust";
+      const sz = 2 + Math.random() * 3.5;
+      speck.style.width = sz + "px"; speck.style.height = sz + "px";
+      speck.style.left = px + "px"; speck.style.top = py + "px";
+      speck.style.setProperty("--sx", ((Math.random() - 0.4) * 34 * boost) + "px");
+      speck.style.setProperty("--sy", (-10 - Math.random() * 20 * boost) + "px");
+      apartmentFloor.appendChild(speck);
+      speck.addEventListener("animationend", () => speck.remove(), { once: true });
+    }
 
     function updateDive() {
-      if (!poolDeck || !scubaDiver || !contactSection) return;
+      if (!poolDeck || !scubaDiver || !anchoringSection || !contactSection) return;
       const deckR = poolDeck.getBoundingClientRect();
+      const anchorR = anchoringSection.getBoundingClientRect();
       const contactR = contactSection.getBoundingClientRect();
 
-      const startX = deckR.left + 92;
-      const startY = deckR.top + 38;
-      const endX = deckR.left + deckR.width * 0.62;
-      const endY = Math.min(window.innerHeight * 0.72, contactR.top + 170);
+      const boardStartX = deckR.left + 38;
+      const boardEndX = deckR.left + 184;
+      const boardY = deckR.top + 14;
+      const splashX = deckR.left + deckR.width * 0.42;
+      const splashY = deckR.top + 112;
 
-      const t = clamp((window.innerHeight * 0.92 - deckR.top) / Math.max(1, window.innerHeight * 0.85), 0, 1);
-      const visible = deckR.top < window.innerHeight && contactR.bottom > 0 && t > 0.02;
+      const diveSpan = Math.max(1, anchorR.bottom - deckR.top);
+      const scrollT = clamp((window.innerHeight * 0.94 - deckR.top) / Math.max(1, window.innerHeight * 0.85), 0, 1);
+      const depthT = clamp((window.innerHeight * 0.52 - deckR.top) / diveSpan, 0, 1);
+      const pastHostingEnd = contactR.top <= window.innerHeight * 0.96;
+      const visible = deckR.top < window.innerHeight && !pastHostingEnd && scrollT > 0.02;
 
-      const ctrlX = (startX + endX) * 0.55;
-      const ctrlY = Math.min(startY, endY) - 65;
-
-      const x = quadBezier(startX, ctrlX, endX, t);
-      const y = quadBezier(startY, ctrlY, endY, t);
-      const dx = quadBezierTangent(startX, ctrlX, endX, t);
-      const dy = quadBezierTangent(startY, ctrlY, endY, t);
-      const angle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+      let x, y, angle;
+      if (scrollT < 0.34) {
+        const walkT = scrollT / 0.34;
+        x = boardStartX + (boardEndX - boardStartX) * walkT;
+        y = boardY - Math.abs(Math.sin(walkT * Math.PI * 5)) * 4;
+        angle = Math.sin(walkT * Math.PI * 5) * 6;
+      } else if (depthT < 0.28) {
+        const jumpT = clamp(depthT / 0.28, 0, 1);
+        const ctrlX = (boardEndX + splashX) * 0.55;
+        const ctrlY = Math.min(boardY, splashY) - 64;
+        x = quadBezier(boardEndX, ctrlX, splashX, jumpT);
+        y = quadBezier(boardY, ctrlY, splashY, jumpT);
+        const dx = quadBezierTangent(boardEndX, ctrlX, splashX, jumpT);
+        const dy = quadBezierTangent(boardY, ctrlY, splashY, jumpT);
+        angle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+        if (visible && jumpT > 0.55 && Math.random() > 0.5) spawnBubble(x, y);
+      } else {
+        const sinkT = clamp((depthT - 0.28) / 0.72, 0, 1);
+        const bottomLimitY = Math.min(window.innerHeight - 54, anchorR.bottom - 38);
+        x = splashX + Math.sin(sinkT * Math.PI * 2.2) * 36;
+        y = splashY + (bottomLimitY - splashY) * sinkT;
+        angle = 172 + Math.cos(sinkT * Math.PI * 2.2) * 16;
+        if (visible && Math.random() > 0.45) spawnBubble(x, y - 16);
+      }
 
       scubaDiver.style.opacity = visible ? "1" : "0";
-      scubaDiver.style.left = x + "px"; scubaDiver.style.top = y + "px";
+      scubaDiver.style.left = x + "px";
+      scubaDiver.style.top = y + "px";
       scubaDiver.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
 
-      if (visible && t > 0.45 && Math.random() > 0.55) spawnBubble(x, y);
       if (poolRipple) {
-        const splash = t > 0.42 ? Math.min(1, (t - 0.42) / 0.28) : 0;
-        poolRipple.style.opacity = String(splash * 0.92);
-        poolRipple.style.transform = `translate(-50%, -50%) scale(${0.6 + splash * 2.6})`;
+        const splash = depthT >= 0.22 ? Math.min(1, (depthT - 0.22) / 0.16) : 0;
+        poolRipple.style.opacity = String(splash * 0.85);
+        poolRipple.style.transform = `translate(-50%, -50%) scale(${0.6 + splash * 2.4})`;
+      }
+
+      if (apartmentFloor) {
+        const floorR = apartmentFloor.getBoundingClientRect();
+        const inView = floorR.top < window.innerHeight && floorR.bottom > 0;
+        if (floorSandEdge) floorSandEdge.classList.toggle("stirred", inView && scrollT > 0.2);
+        const now = performance.now();
+        if (inView && now - lastScrollSand > 180) {
+          lastScrollSand = now;
+          for (let i = 0; i < 2; i++) spawnSandGrain(floorR.width * (0.1 + Math.random() * 0.8), floorR.height - 6 - Math.random() * 10, 0.75);
+        }
       }
     }
 
@@ -962,54 +1451,44 @@
       const progress = clamp(-rect.top / maxScroll, 0, 1);
       const width = scene.clientWidth, height = scene.clientHeight;
       const earthRect = earth.getBoundingClientRect(), sceneRect = scene.getBoundingClientRect(), aboutRect = about.getBoundingClientRect();
-
       const radiusX = earthRect.width / 2, radiusY = earthRect.height / 2;
       const centerX = earthRect.left - sceneRect.left + radiusX, centerY = earthRect.top - sceneRect.top + radiusY;
-
       const walkProgress = smoothStep(progress);
       const angle = -Math.PI / 2 + walkProgress * 1.48;
       const x = centerX + radiusX * Math.cos(angle), surfaceY = centerY + radiusY * Math.sin(angle);
       const rotation = (angle + Math.PI / 2) * (180 / Math.PI);
-
       const planetRatio = (surfaceY - (earthRect.top - sceneRect.top)) / (radiusY * 2);
       const isDissolving = planetRatio >= 0.60 || aboutRect.top <= height * 0.92;
       if (isDissolving && !wasDissolving) { astronaut.classList.remove("dissolving"); void astronaut.offsetWidth; }
       wasDissolving = isDissolving;
-
       const fallRange = Math.max(1, height * 0.35);
       const fallProgress = isDissolving ? clamp(Math.max((planetRatio - 0.60) / 0.25, (height * 0.92 - aboutRect.top) / fallRange), 0, 1) : 0;
       const bounce = !isDissolving ? Math.abs(Math.sin(progress * 90)) * 3 : 0;
       const finalX = x + smoothStep(fallProgress) * (width * 0.06);
       const finalY = !isDissolving ? surfaceY + bounce : surfaceY + fallProgress * fallProgress * (height * 0.42);
-
       astronaut.classList.toggle("walking", !isDissolving);
       astronaut.classList.toggle("dissolving", isDissolving);
       astronaut.style.left = finalX + "px"; astronaut.style.top = finalY + "px";
       astronaut.style.transform = `translate(-50%, -100%) rotate(${rotation + (isDissolving ? fallProgress * 14 : 0)}deg)`;
       astronaut.style.opacity = !isDissolving ? 1 : Math.max(0, 1 - fallProgress * 1.15);
       if (isDissolving) for (let i = 0; i < 3; i++) spawnPixieGrain(finalX, finalY - 22);
-
       const beyondRect = beyondWord.getBoundingClientRect();
       const startX = sceneRect.left + finalX, startY = sceneRect.top + finalY - 18;
       const endX = Math.max(48, beyondRect.left - 36), endY = beyondRect.top + beyondRect.height * 0.52;
       const ctrlX = Math.max(startX + 60, endX + 120), ctrlY = (startY + endY) * 0.5 - 75;
-
       const rocketT = clamp(fallProgress, 0, 1), hasLanded = rocketT >= 0.98;
       const rx = hasLanded ? endX : quadBezier(startX, ctrlX, endX, rocketT);
       const ry = hasLanded ? endY : quadBezier(startY, ctrlY, endY, rocketT);
       const dx = quadBezierTangent(startX, ctrlX, endX, rocketT), dy = quadBezierTangent(startY, ctrlY, endY, rocketT);
       const angleDeg = hasLanded ? 0 : (Math.atan2(dy, dx) * 180) / Math.PI + 90;
-
       const aboutScrollT = clamp((window.innerHeight * 0.65 - aboutRect.top) / Math.max(1, aboutRect.height * 0.72), 0, 1);
       const rocketScale = hasLanded ? 1 + aboutScrollT * 0.75 : 1;
-
       const showRocket = isDissolving && rocketT > 0.04;
       relayRocket.style.opacity = showRocket && endY > -120 && endY < window.innerHeight + 120 ? "1" : "0";
       relayRocket.style.left = rx + "px"; relayRocket.style.top = ry + "px";
       relayRocket.style.transform = `translate(-50%, -50%) rotate(${angleDeg}deg) scale(${rocketScale})`;
       rocketFlame.style.opacity = hasLanded ? "0" : "0.9";
       beyondWord.classList.toggle("about-landed", isDissolving && hasLanded);
-
       const ladderDrop = clamp((aboutScrollT - 0.12) / 0.88, 0, 1);
       const ladderHeight = ladderDrop * Math.min(340, aboutRect.bottom - (ry + 24 * rocketScale));
       if (hasLanded && ladderHeight > 12 && aboutRect.bottom > ry) {
@@ -1020,113 +1499,128 @@
       } else {
         rocketLadder.style.opacity = "0"; rocketLadder.style.height = "0px";
       }
-
       if (showRocket && !hasLanded) {
         spawnFuelDust(startX, startY, (rx - startX) * 0.25, (ry - startY) * 0.25);
         spawnFuelDust(rx - dx * 0.04, ry - dy * 0.04, -dx * 0.12, -dy * 0.12);
       }
-
       const railRect = skateRail.getBoundingClientRect();
       const railProgress = clamp((window.innerHeight - railRect.top) / (window.innerHeight + railRect.height), 0, 1);
       skateRunner.style.transform = `translate3d(${(railRect.width + 120) * railProgress - 100}px, 0, 0)`;
-
       const starProgress = clamp((progress - 0.12) / 0.48, 0, 1);
       shootingStar.style.opacity = starProgress > 0 && starProgress < 1 ? 1 : 0;
       shootingStar.style.left = (90 - starProgress * 110) + "%";
       shootingStar.style.top = (12 + starProgress * 30) + "%";
-
       updateDive();
       ticking = false;
     }
-
     window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(updateScene); ticking = true; } }, { passive: true });
     window.addEventListener("resize", updateScene);
     updateScene();
 
-    // Cat leaps between windows when hovering
+    if (apartmentFloor) {
+      let lastDust = 0;
+      apartmentFloor.addEventListener("pointermove", (e) => {
+        const now = performance.now();
+        if (now - lastDust < 75) return;
+        lastDust = now;
+        const r = apartmentFloor.getBoundingClientRect();
+        if (e.clientY - r.top < r.height - 34) return;
+        for (let i = 0; i < 2; i++) spawnSandGrain(e.clientX - r.left + (Math.random() - 0.5) * 18, r.height - 6 - Math.random() * 8, 0.9);
+      });
+    }
+
     const windows = Array.from(document.querySelectorAll(".window-unit"));
     const catAnchor = document.getElementById("catAnchor");
     const leapingCat = document.getElementById("leapingCat");
     let catWinIdx = 1, leaping = false;
-
     function leapCatToWindow(targetWin) {
       if (!targetWin || !leapingCat || leaping) return;
       const targetIdx = Number(targetWin.dataset.win);
       if (targetIdx === catWinIdx) return;
-
       const fromEl = catAnchor || windows[catWinIdx];
       const fromR = fromEl.getBoundingClientRect();
       const toPane = targetWin.querySelector(".window-pane") || targetWin;
       const toR = toPane.getBoundingClientRect();
-
-      const startX = fromR.left + fromR.width * 0.5;
-      const startY = fromR.top + fromR.height * 0.6;
-      const endX = toR.left + toR.width * 0.5;
-      const endY = toR.bottom - 38;
-
+      const startX = fromR.left + fromR.width * 0.5, startY = fromR.top + fromR.height * 0.6;
+      const endX = toR.left + toR.width * 0.5, endY = toR.bottom - 34;
       if (catAnchor) catAnchor.style.opacity = "0";
-      leaping = true;
-      leapingCat.style.opacity = "1";
-
-      const duration = 560;
-      const t0 = performance.now();
-      const ctrlX = (startX + endX) * 0.5;
-      const ctrlY = Math.min(startY, endY) - 95;
-
+      leaping = true; leapingCat.style.opacity = "1";
+      const duration = 560, t0 = performance.now();
+      const ctrlX = (startX + endX) * 0.5, ctrlY = Math.min(startY, endY) - 90;
       function step(now) {
         const t = Math.min(1, (now - t0) / duration);
-        const x = quadBezier(startX, ctrlX, endX, t);
-        const y = quadBezier(startY, ctrlY, endY, t);
-        const dx = quadBezierTangent(startX, ctrlX, endX, t);
-        const dy = quadBezierTangent(startY, ctrlY, endY, t);
-        const rot = (Math.atan2(dy, dx) * 180) / Math.PI;
-        const flip = endX < startX ? -1 : 1;
-
-        leapingCat.style.left = x + "px";
-        leapingCat.style.top = y + "px";
+        const x = quadBezier(startX, ctrlX, endX, t), y = quadBezier(startY, ctrlY, endY, t);
+        const dx = quadBezierTangent(startX, ctrlX, endX, t), dy = quadBezierTangent(startY, ctrlY, endY, t);
+        const rot = (Math.atan2(dy, dx) * 180) / Math.PI, flip = endX < startX ? -1 : 1;
+        leapingCat.style.left = x + "px"; leapingCat.style.top = y + "px";
         leapingCat.style.transform = `translate(-50%, -50%) scaleX(${flip}) rotate(${flip < 0 ? -rot : rot}deg)`;
-
-        if (t < 1) {
-          requestAnimationFrame(step);
-        } else {
+        if (t < 1) requestAnimationFrame(step);
+        else {
           leapingCat.style.opacity = "0";
           if (catAnchor) {
             toPane.appendChild(catAnchor);
             catAnchor.classList.remove("window-prop");
-            catAnchor.style.position = "absolute";
-            catAnchor.style.bottom = "8px";
-            catAnchor.style.left = "50%";
-            catAnchor.style.transform = "translateX(-50%)";
-            catAnchor.style.zIndex = "2";
-            catAnchor.style.pointerEvents = "none";
-            catAnchor.style.opacity = "1";
+            Object.assign(catAnchor.style, { position: "absolute", bottom: "6px", left: "50%", transform: "translateX(-50%)", zIndex: "2", pointerEvents: "none", opacity: "1" });
           }
-          catWinIdx = targetIdx;
-          leaping = false;
+          catWinIdx = targetIdx; leaping = false;
         }
       }
       requestAnimationFrame(step);
     }
+    windows.forEach((win) => win.addEventListener("pointerenter", () => leapCatToWindow(win)));
 
-    windows.forEach((win) => {
-      win.addEventListener("pointerenter", () => leapCatToWindow(win));
-    });
-
-    // Turtle slowly walks away from hover on its window
     const turtleWin = document.querySelector('.window-unit[data-win="2"]');
     const turtleProp = document.getElementById("turtleProp");
     if (turtleWin && turtleProp) {
-      let turtleDir = 1;
       turtleWin.addEventListener("pointermove", (e) => {
         const r = turtleWin.getBoundingClientRect();
-        const relX = (e.clientX - r.left) / r.width;
-        turtleDir = relX < 0.5 ? 1 : -1;
-        const shift = turtleDir * 44;
-        turtleProp.style.transform = `translateX(calc(-50% + ${shift}px)) scaleX(${turtleDir})`;
+        const dir = (e.clientX - r.left) / r.width < 0.5 ? 1 : -1;
+        turtleProp.style.transform = `translateX(calc(-50% + ${dir * 44}px)) scaleX(${dir})`;
       });
     }
 
-    // Marquee
+    const hostingInput = document.getElementById("hostingPhotoInput");
+    const anchoringGrid = document.getElementById("anchoringGrid");
+    const clearHostingBtn = document.getElementById("clearHostingPhotos");
+    const STORAGE_KEY = "dhk_hosting_photos_v1";
+    function renderHostingPhoto(slotIdx, src, name) {
+      const frame = anchoringGrid?.querySelector(`.hosting-card[data-slot="${slotIdx}"] .hosting-photo-frame`);
+      if (frame) frame.innerHTML = `<img src="${src}" alt="${name || "Hosting photo"}">`;
+    }
+    try { JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").forEach((item, idx) => { if (item?.src) renderHostingPhoto(idx, item.src, item.name); }); } catch (_) {}
+    hostingInput?.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const stored = [];
+      files.forEach((file, i) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          if (i < 3) { renderHostingPhoto(i, dataUrl, file.name); stored[i] = { src: dataUrl, name: file.name }; }
+          else {
+            const extra = document.createElement("article");
+            extra.className = "hosting-card";
+            extra.innerHTML = `<div class="hosting-photo-frame"><img src="${dataUrl}" alt="${file.name}"></div><div class="hosting-caption"><strong>${file.name.replace(/\.[^.]+$/, "")}</strong><span>Uploaded hosting capture</span></div>`;
+            anchoringGrid?.appendChild(extra);
+          }
+          try {
+            const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            stored.forEach((val, idx) => { if (val) existing[idx] = val; });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.slice(0, 3)));
+          } catch (_) {}
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+    clearHostingBtn?.addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      Array.from(anchoringGrid?.querySelectorAll(".hosting-card") || []).forEach((card, idx) => {
+        if (idx >= 3) { card.remove(); return; }
+        const frame = card.querySelector(".hosting-photo-frame");
+        if (frame) frame.innerHTML = `<div class="hosting-placeholder">Hosting Photo ${idx + 1}<br>Click “Add Hosting Photos” to insert</div>`;
+      });
+    });
+
     document.querySelectorAll(".marquee .track").forEach((track) => {
       if (!track.dataset.initialized) { track.innerHTML += track.innerHTML; track.dataset.initialized = "true"; }
       const dir = Number(track.dataset.dir) || -1;
@@ -1141,7 +1635,6 @@
       })();
     });
 
-    // Contact form feedback
     document.getElementById("contactForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const status = document.getElementById("contactStatus");
